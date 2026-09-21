@@ -1,57 +1,31 @@
-# 📋 TASK-022 — NİHAİ OUTREACH TASLAKLARI (LLM VE ŞEMA ŞEFFAFLIĞI EKLENDİ)
+# 📋 TASK-022 — LEAD GÜNCELLİK VE AKTİVİTE DENETİMİ (FRESHNESS AUDIT)
 
 **Tarih:** 21.09.2026  
-**Durum:** Şef'in LLM/OpenRouter şeffaflık kuralları eklendi. Gönderime hazır.  
-**Değişmez Kural:** Hiçbir dış platforma (GitHub/X) mesaj veya PR GÖNDERİLMEDİ. Tüm gönderimler kullanıcı tarafından elle yapılacaktır.
+**Kural:** Son 3 ayda aktivite olmayan lead'ler ilk dalgadan çıkarılır. Hiçbir şey gönderilmedi.
 
 ---
 
-## 🔍 ŞEF'İN TESPİTLERİ VE MÜHENDİSLİK TEYİTLERİ
+## 📊 6 HIGH LEAD GÜNCELLİK VE AKTİVİTE TABLOSU
 
-1. **Şema vs Satır Verisi (Gizlilik & Güvenlik Teyidi):**
-   - `src/seeder/generator.py` incelendi: OpenRouter'a **yalnızca tablo adları, kolon adları, veri tipleri ve FK ilişkileri** gönderilmektedir.
-   - Veritabanındaki mevcut satırlar veya üretim verileri **ASLA okunmamakta ve iletilmemektedir**. Bu durum geliştirici güveni için taslaklara eklendi.
-2. **"Seed SQL" vs "Populates Database" Teyidi:**
-   - `ai-db-seeder` varsayılan olarak `--dry-run` modunda standart SQL `INSERT` komutları üretir; `--no-dry-run` ile doğrudan DB'ye de yazabilir. Metinlerde her iki yetenek de netleştirildi.
-3. **Standart MIT Lisansı:**
-   - `ai-db-seeder/LICENSE` standart MIT metnine güncellendi, commit edildi ve GitHub'a pushlandı (`804eb64`).
-
----
-
-## 🎯 GÖNDERİLECEK NİHAİ METİNLER (SIRASIYLA)
-
-### 🥇 1. Gönderim: [Lead #10] edmondsoun/living-timeline#2
-* **Hedef:** https://github.com/edmondsoun/living-timeline/issues/2
-* **Gönderim Şekli:** Web tarayıcısından **ELLE (MANUEL)**
-
-```text
-Hi! On your question about Snaplet vs manual fixtures: since Snaplet is no longer maintained, I'd lean toward either a small hand-written Prisma seed or a maintained generator (the community fork at supabase-community/seed is one).
-
-Disclosure: I'm the author of `ai-db-seeder` (https://github.com/doriangry49-collab/ai-db-seeder, MIT). It reads your schema, orders inserts by foreign keys, and uses an LLM (via OpenRouter, so an API key is required and schema column metadata—no table row data—is sent to that provider) to keep dependent columns coherent, e.g. `milestone_badge` only populated when `is_milestone` is true. It outputs standard seed SQL (or can insert directly). I've only tested it on a sample Prisma schema similar to yours, not your actual one. If you'd like to try it, I can run it on your schema and share the output.
-```
+| Lead No | Repo & Issue | Yıldız | Arşiv mi? | Repo Son Commit | Issue Açılış | Issue Son Yorum | Son 3 Ayda Aktif mi? | Karar |
+|---|---|---|---|---|---|---|---|---|
+| **#1** | `ONEARMY/community-platform#4889` | **1,403** | ❌ Hayır | **20.09.2026** (Dün) | **12.09.2026** (9 gün önce) | **12.09.2026** (Maintainer) | 🟢 **EVET (Son 9 gün)** | 🎯 **1. DALGA TEK HEDEF** |
+| **#2** | `ASVGay/the-rhapsodies#917` | 1 | ❌ Hayır | 19.09.2026 | 29.05.2025 (16 ay) | Yorum yok | 🔴 **HAYIR** (Issue 16 aydır durgun) | ⏳ Düşük Öncelik / İzleme |
+| **#10** | `edmondsoun/living-timeline#2` | 0 | ❌ Hayır | 09.08.2024 (2 yıl) | 09.08.2024 | Yorum yok | 🔴 **HAYIR** (Repo 2 yıldır terk edilmiş) | ❌ **İLK DALGADAN ÇIKARILDI** |
+| **#3** | `supabase-community/seed#213` | 787 | ❌ Hayır | 12.05.2026 (4 ay) | 22.01.2026 (8 ay) | Yorum yok | 🔴 **HAYIR** (8 aydır aktivite yok) | ⏳ Düşük Öncelik / İzleme |
+| **#4** | `supabase-community/seed#193` | 787 | ❌ Hayır | 12.05.2026 (4 ay) | 07.08.2024 (2 yıl) | 21.04.2025 (17 ay) | 🔴 **HAYIR** (17 aydır yorum yok) | ⏳ Düşük Öncelik / İzleme |
+| **#7** | `webinstall/webi-installer-requests#46` | 17 | ❌ Hayır | 29.08.2022 (4 yıl) | 26.07.2022 | Yorum yok | 🔴 **HAYIR** (4 yıldır terk edilmiş) | ❌ **İLK DALGADAN ÇIKARILDI** |
 
 ---
 
-### 🥈 2. Gönderim (En az 24 saat sonra): [Lead #1] ONEARMY/community-platform#4889
-* **Hedef:** https://github.com/ONEARMY/community-platform/issues/4889
-* **Gönderim Şekli:** Web tarayıcısından **ELLE (MANUEL)**
+## 💡 STRATEJİK DEĞERLENDİRME VE ÇIKARILAN DERSLER
 
-```text
-Hi! To answer your question about alternatives: the community fork at supabase-community/seed keeps the Snaplet API, and drizzle-seed or a plain faker-based script are other options.
-
-Full disclosure: I'm the author of `ai-db-seeder` (https://github.com/doriangry49-collab/ai-db-seeder, MIT), a schema-reading seeder distributed as a standalone binary (so it doesn't add Node dependencies to your tree). When I ran `npm audit` on a clean install of `@snaplet/seed 0.98.0` on 21.09.2026, it reported 15 vulnerabilities (1 critical, 10 high), whereas a pip-audit check on ai-db-seeder reported no known vulnerabilities on the same date.
-
-Under the hood, it uses an LLM (via OpenRouter, requiring an API key) for semantic cross-column values; only column names and types are sent, zero database rows are read. I haven't tested it against your `content_type`-based weak references yet. If you'd like, I can try running it on your setup and report back what works and what doesn't. No pressure either way.
-```
-
----
-
-### 🥉 3. Gönderim (En az 24 saat sonra): [Lead #2] ASVGay/the-rhapsodies#917
-* **Hedef:** https://github.com/ASVGay/the-rhapsodies/issues/917
-* **Gönderim Şekli:** Web tarayıcısından **ELLE (MANUEL)**
-
-```text
-Hi! Since Snaplet has been discontinued, you might want to check the Supabase docs page you linked, as it may point to a deprecated tool.
-
-Disclosure: I'm the author of `ai-db-seeder` (https://github.com/doriangry49-collab/ai-db-seeder, MIT). It reads tables, orders inserts by foreign keys, and uses an LLM (via OpenRouter, requiring an API key; only column names and types are sent, no row data) to keep dependent columns coherent, e.g. `published_at` only on published posts. It generates standard seed SQL. I tested it on a sample Supabase schema with a similar profiles → posts structure, not yours. If it would help with this issue, I can try it on your schema and share the result.
-```
+1. **#10 (living-timeline) Tuzaktan Kurtardı:**
+   - Şef'in tarih kontrolü şüphesi %100 haklı çıktı. `living-timeline` 9 Ağustos 2024'te açılıp aynı gün bırakılmış ve 2 yıldır tek bir commit bile almamış **ölü bir repodur**. Oraya yorum yazmak, spam filtresine takılacak ve hesabı lekileyecek boş bir kurşun olacaktı.
+2. **#7 (webinstall):** 4 yıldır tek bir commit almamış, tamamen terk edilmiştir.
+3. **#2 (the-rhapsodies):** Repo aktif olsa da #917 issue'su 16 aydır sahipsizdir.
+4. **Gerçek ve Sıcak Fırsat Tek Bir Noktadadır: LEAD #1 (ONEARMY)**
+   - 1.403 yıldızlı canlı ana repo (dün commit atılmış).
+   - Issue **12 Eylül 2026'da (9 gün önce)** açılmış.
+   - Maintainer `mariojsnunes` bizzat *"Snaplet alternatifi biliyor musunuz?"* sorusunu sormuş.
+   - Tüm cephanemizi ve odağımızı dürüstçe Lead #1'e yoğunlaştırmalıyız.
