@@ -1,31 +1,43 @@
-# 📋 TASK-022 — LEAD GÜNCELLİK VE AKTİVİTE DENETİMİ (FRESHNESS AUDIT)
+# 📋 TASK-022 — NİHAİ RAPOR VE GÖNDERİM HAZIRLIĞI (LEAD #1 ONEARMY)
 
 **Tarih:** 21.09.2026  
-**Kural:** Son 3 ayda aktivite olmayan lead'ler ilk dalgadan çıkarılır. Hiçbir şey gönderilmedi.
+**Durum:** Derin issue incelemesi tamamlandı. Kalan 12 lead'in 90 gün denetimi bitti.  
+**Değişmez Kural:** Hiçbir şey gönderilmedi. Gönderim kullanıcı tarafından elle yapılacaktır.
 
 ---
 
-## 📊 6 HIGH LEAD GÜNCELLİK VE AKTİVİTE TABLOSU
+## 🔍 LEAD #1 (ONEARMY #4889) DERİN İNCELEME BULGULARI
 
-| Lead No | Repo & Issue | Yıldız | Arşiv mi? | Repo Son Commit | Issue Açılış | Issue Son Yorum | Son 3 Ayda Aktif mi? | Karar |
-|---|---|---|---|---|---|---|---|---|
-| **#1** | `ONEARMY/community-platform#4889` | **1,403** | ❌ Hayır | **20.09.2026** (Dün) | **12.09.2026** (9 gün önce) | **12.09.2026** (Maintainer) | 🟢 **EVET (Son 9 gün)** | 🎯 **1. DALGA TEK HEDEF** |
-| **#2** | `ASVGay/the-rhapsodies#917` | 1 | ❌ Hayır | 19.09.2026 | 29.05.2025 (16 ay) | Yorum yok | 🔴 **HAYIR** (Issue 16 aydır durgun) | ⏳ Düşük Öncelik / İzleme |
-| **#10** | `edmondsoun/living-timeline#2` | 0 | ❌ Hayır | 09.08.2024 (2 yıl) | 09.08.2024 | Yorum yok | 🔴 **HAYIR** (Repo 2 yıldır terk edilmiş) | ❌ **İLK DALGADAN ÇIKARILDI** |
-| **#3** | `supabase-community/seed#213` | 787 | ❌ Hayır | 12.05.2026 (4 ay) | 22.01.2026 (8 ay) | Yorum yok | 🔴 **HAYIR** (8 aydır aktivite yok) | ⏳ Düşük Öncelik / İzleme |
-| **#4** | `supabase-community/seed#193` | 787 | ❌ Hayır | 12.05.2026 (4 ay) | 07.08.2024 (2 yıl) | 21.04.2025 (17 ay) | 🔴 **HAYIR** (17 aydır yorum yok) | ⏳ Düşük Öncelik / İzleme |
-| **#7** | `webinstall/webi-installer-requests#46` | 17 | ❌ Hayır | 29.08.2022 (4 yıl) | 26.07.2022 | Yorum yok | 🔴 **HAYIR** (4 yıldır terk edilmiş) | ❌ **İLK DALGADAN ÇIKARILDI** |
+1. **Issue'yu Kim Açtı?**
+   - `xfiive` adlı harici bir geliştirici 12 Eylül 2026'da açtı. Kendi geliştirdiği `Seedfast` aracını tanıtarak ONEARMY'nin 3 Supabase migration'ını çalıştırdığını belirtti ve bir Gist linki bıraktı.
+2. **Maintainer Soruyu Kime Yöneltti?**
+   - Maintainer `mariojsnunes` (Contributor), `xfiive`'a cevaben:
+     > *"interesting. do you know of alternatives to snaplet? as for those columns, they dont have foreign keys. They have a weak reference to questions, research_updates, projects, news, comments. where the table is resolved via the content_type"*
+3. **Mevcut Durum:**
+   - `xfiive` 9 gündür bu soruya **HİÇBİR YANIT VERMEDİ**. Başka hiçbir geliştirici de yorum yapmadı. Soru 12 Eylül'den beri açık ve yanıtsız duruyor.
+   - Bağlı bir PR veya çözülmüş bir durum yoktur.
+4. **ONEARMY Katkı ve AI Politikası (`CONTRIBUTING.md`):**
+   - AI kullanımına açıklar (*"Using an AI agent is fine..."*), ancak dürüstlük, çalıştırılmış kod ve abartısız, kısa iletişim şartı koşuyorlar.
 
 ---
 
-## 💡 STRATEJİK DEĞERLENDİRME VE ÇIKARILAN DERSLER
+## 📊 TÜM 16 GITHUB LEAD İÇİN 90 GÜN AKTİVİTE DENETİMİ ÖZETİ
 
-1. **#10 (living-timeline) Tuzaktan Kurtardı:**
-   - Şef'in tarih kontrolü şüphesi %100 haklı çıktı. `living-timeline` 9 Ağustos 2024'te açılıp aynı gün bırakılmış ve 2 yıldır tek bir commit bile almamış **ölü bir repodur**. Oraya yorum yazmak, spam filtresine takılacak ve hesabı lekileyecek boş bir kurşun olacaktı.
-2. **#7 (webinstall):** 4 yıldır tek bir commit almamış, tamamen terk edilmiştir.
-3. **#2 (the-rhapsodies):** Repo aktif olsa da #917 issue'su 16 aydır sahipsizdir.
-4. **Gerçek ve Sıcak Fırsat Tek Bir Noktadadır: LEAD #1 (ONEARMY)**
-   - 1.403 yıldızlı canlı ana repo (dün commit atılmış).
-   - Issue **12 Eylül 2026'da (9 gün önce)** açılmış.
-   - Maintainer `mariojsnunes` bizzat *"Snaplet alternatifi biliyor musunuz?"* sorusunu sormuş.
-   - Tüm cephanemizi ve odağımızı dürüstçe Lead #1'e yoğunlaştırmalıyız.
+- **Lead #1 (ONEARMY):** Tek aktif, yüksek yıldızlı (1.403), maintainer'ı soru sormuş ve dün commit almış ana hedef.
+- **Lead #15 (schplitt/iso4):** 1 yıldızlı kişisel SQLite denemesi (aktif ama hacim ve etki düşük).
+- **Lead #13, #14, #16:** Bot aktivitesi veya genel scout notları.
+- **Diğer Tüm Lead'ler (Lead #2, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12):** Son 3 ayda issue aktivitesi yok.
+
+---
+
+## 🎯 ŞEF'İN ONAYLADIĞI VE GÖNDERİLECEK NİHAİ METİN (LEAD #1)
+
+* **Hedef:** https://github.com/ONEARMY/community-platform/issues/4889
+* **Gönderim Şekli:** Web tarayıcısından **ELLE (MANUEL)**
+* **Bekleme Kuralı:** Gönderimden sonra 1 hafta beklenip izlenecek.
+
+```text
+Hi! To answer the alternatives question: supabase-community/seed (the community fork of Snaplet Seed) keeps the same API and may be the smallest migration, though note it has an open issue about the same audit findings (#213). drizzle-seed or a hand-written faker script are other routes.
+
+Disclosure: I'm the author of `ai-db-seeder` (https://github.com/doriangry49-collab/ai-db-seeder, MIT). It's a Python CLI that reads your database schema, orders inserts by foreign keys, and uses an LLM (via OpenRouter, so an API key is required) to keep dependent columns coherent. Only table and column names and types are sent to that provider, no row data. Honest caveats: LLM-generated output isn't deterministic, so it's probably a worse fit than Snaplet for reproducible CI seeds, and I haven't tested it against your `content_type`-based weak references. If it's useful, I can try it on a copy of your schema and share what works and what doesn't.
+```
