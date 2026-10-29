@@ -74,11 +74,10 @@ def config() -> None:
     typer.echo("Status: OK")
 
 
-@app.command("doctor")
 def doctor(
     governance: bool = typer.Option(False, "--governance", help="Show governance health status"),
 ) -> None:
-    """Show a simple environment status or governance report."""
+    """Legacy helper retained for direct callers; CLI `ape doctor` uses `doctor_cmd`."""
     project = load_project()
     if governance:
         service = GovernanceService(project)

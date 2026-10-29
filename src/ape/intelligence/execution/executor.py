@@ -16,6 +16,11 @@ from typing import Any
 
 from ape.intelligence.execution.auth_token import ExecutionAuthToken
 
+_ORIG_SUBPROCESS_RUN = subprocess.run
+_ORIG_SHUTIL_WHICH = shutil.which
+_DOCKER_PREFIX_PROBED = False
+_DOCKER_PREFIX_CACHED: list[str] | None = None
+
 
 class TaskExecutor(ABC):
     """Abstract executor boundary. Engine talks only to this interface."""
@@ -144,6 +149,16 @@ class DockerSandboxExecutor(TaskExecutor, SandboxExecutor):
 
     @staticmethod
     def get_docker_prefix() -> list[str] | None:
+        global _DOCKER_PREFIX_PROBED, _DOCKER_PREFIX_CACHED
+        is_unmocked = (
+            subprocess.run is _ORIG_SUBPROCESS_RUN
+            and shutil.which is _ORIG_SHUTIL_WHICH
+        )
+        if is_unmocked and _DOCKER_PREFIX_PROBED:
+            return list(_DOCKER_PREFIX_CACHED) if _DOCKER_PREFIX_CACHED else None
+
+        result: list[str] | None = None
+
         # 1. Try WSL Debian native docker CE
         if shutil.which("wsl"):
             try:
@@ -152,27 +167,42 @@ class DockerSandboxExecutor(TaskExecutor, SandboxExecutor):
                     capture_output=True,
                     text=True,
                     shell=True,
-                    timeout=5
+                    timeout=3,
                 )
                 if res.returncode != 0:
-                    subprocess.run("wsl -d Debian -u root -- service docker start", capture_output=True, text=True, shell=True, timeout=10)
-                    res = subprocess.run("wsl -d Debian -u root -- docker info", capture_output=True, text=True, shell=True, timeout=5)
+                    subprocess.run(
+                        "wsl -d Debian -u root -- service docker start",
+                        capture_output=True,
+                        text=True,
+                        shell=True,
+                        timeout=5,
+                    )
+                    res = subprocess.run(
+                        "wsl -d Debian -u root -- docker info",
+                        capture_output=True,
+                        text=True,
+                        shell=True,
+                        timeout=3,
+                    )
 
                 if res.returncode == 0:
-                    return ["wsl", "-d", "Debian", "-u", "root", "--", "docker"]
+                    result = ["wsl", "-d", "Debian", "-u", "root", "--", "docker"]
             except Exception:
                 pass
 
         # 2. Try standard host docker CLI
-        if shutil.which("docker"):
+        if result is None and shutil.which("docker"):
             try:
                 res = subprocess.run(["docker", "info"], capture_output=True, text=True, timeout=2)
                 if res.returncode == 0:
-                    return ["docker"]
+                    result = ["docker"]
             except Exception:
                 pass
 
-        return None
+        if is_unmocked:
+            _DOCKER_PREFIX_PROBED = True
+            _DOCKER_PREFIX_CACHED = result
+        return list(result) if result else None
 
     @staticmethod
     def convert_to_wsl_path(path_str: str) -> str:
