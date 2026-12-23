@@ -6,6 +6,16 @@ ventures:
     env_file: ../emlak-ai-operasyon/.env
     db_path: ../emlak-ai-operasyon/data/social_queue.db
     enabled_platforms:
-      - youtube_shorts
-      - instagram_reels
+    - youtube_shorts
+    - instagram_reels
     ga4_measurement_id: G-MTB2VW4MGY
+  yat_vitrin:
+    brand_name: YachtFrame Studio
+    site_domain: https://yachtframe-studio-3qp8.onrender.com
+    workspace_dir: C:\Users\Thea-Aria\ .gemini\antigravity\scratch\ec2-file-explorer\yat-vitrin-studio
+    env_file: C:\Users\Thea-Aria\ .gemini\antigravity\scratch\ec2-file-explorer\yat-vitrin-studio\.env
+    db_path: C:\Users\Thea-Aria\ .gemini\antigravity\scratch\ec2-file-explorer\yat-vitrin-studio\data\social_queue.db
+    enabled_platforms:
+    - youtube_shorts
+    - instagram_reels
+    ga4_measurement_id: ''
