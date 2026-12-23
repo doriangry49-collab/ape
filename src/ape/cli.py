@@ -1271,6 +1271,12 @@ try:
 except (ImportError, ModuleNotFoundError):
     pass
 
+try:
+    from ape.growth.cli import growth_app
+    app.add_typer(growth_app, name="growth")
+except (ImportError, ModuleNotFoundError):
+    pass
+
 
 if __name__ == "__main__":
     app()

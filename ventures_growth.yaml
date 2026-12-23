@@ -1,0 +1,11 @@
+ventures:
+  archframe:
+    brand_name: ArchFrame Studio
+    site_domain: https://afstudio.com.tr
+    workspace_dir: ../emlak-ai-operasyon
+    env_file: ../emlak-ai-operasyon/.env
+    db_path: ../emlak-ai-operasyon/data/social_queue.db
+    enabled_platforms:
+      - youtube_shorts
+      - instagram_reels
+    ga4_measurement_id: G-MTB2VW4MGY
