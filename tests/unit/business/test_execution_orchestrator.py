@@ -24,7 +24,7 @@ runner = CliRunner()
 def test_execution_orchestrator_dependency_injection_and_manifest():
     with tempfile.TemporaryDirectory() as tmp_dir:
         workspace_mgr = VentureWorkspaceManager(root_dir=Path(tmp_dir) / "ventures")
-        orchestrator = ExecutionOrchestrator(workspace_manager=workspace_mgr)
+        orchestrator = ExecutionOrchestrator(workspace_manager=workspace_mgr, allow_legacy_simulation=True)
 
         record = orchestrator.run_venture(
             goal_title="Reduce listing prep time for real estate agents",
@@ -64,7 +64,7 @@ def test_orchestrator_lifecycle_hooks():
 
     with tempfile.TemporaryDirectory() as tmp_dir:
         workspace_mgr = VentureWorkspaceManager(root_dir=Path(tmp_dir) / "ventures")
-        orchestrator = ExecutionOrchestrator(workspace_manager=workspace_mgr, hooks=hooks)
+        orchestrator = ExecutionOrchestrator(workspace_manager=workspace_mgr, hooks=hooks, allow_legacy_simulation=True)
 
         record = orchestrator.run_venture("Automate YouTube Studio Video Editing")
 
@@ -76,23 +76,11 @@ def test_orchestrator_lifecycle_hooks():
 
 
 def test_cli_venture_subcommands():
-    # Test venture run
+    # Active CLI venture run is quarantined per SPEC-0012 (fail-closed)
     result_run = runner.invoke(app, ["venture", "run", "--goal", "Build SaaS Accounting Tool"])
-    assert result_run.exit_code == 0
-    assert "APE Execution Orchestrator — Venture Creation Completed" in result_run.output
+    assert result_run.exit_code != 0
+    assert "SPEC-0012 QUARANTINE" in str(result_run.exception or result_run.output)
 
-    # Test venture list
+    # Test venture list stays readable for archived ventures
     result_list = runner.invoke(app, ["venture", "list"])
     assert result_list.exit_code == 0
-    assert "Build SaaS Accounting Tool" in result_list.output
-
-    # Extract venture_id from list or manifest
-    ventures_dir = Path(".build/ventures")
-    for v_dir in ventures_dir.iterdir():
-        if v_dir.is_dir() and (v_dir / "execution.json").exists():
-            v_id = v_dir.name
-            # Test venture status
-            result_status = runner.invoke(app, ["venture", "status", "--venture-id", v_id])
-            assert result_status.exit_code == 0
-            assert "Venture Manifest" in result_status.output
-            break

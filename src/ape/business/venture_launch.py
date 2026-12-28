@@ -11,6 +11,7 @@ from typing import Any, Dict, List
 from ape.business.units.engineering import EngineeringUnit
 from ape.business.units.marketing import MarketingDepartment
 from ape.business.units.publishing import PublishingDepartment
+from ape.business.units.quarantine import require_legacy_simulation_opt_in
 from ape.business.units.research import ResearchDepartment
 
 
@@ -29,11 +30,12 @@ class VentureLaunchPacket:
 class VentureLaunchPipeline:
     """Orchestrates 4 revenue starter departments for end-to-end venture launch."""
 
-    def __init__(self) -> None:
-        self.research_dept = ResearchDepartment()
-        self.engineering_dept = EngineeringUnit()
-        self.marketing_dept = MarketingDepartment()
-        self.publishing_dept = PublishingDepartment()
+    def __init__(self, *, allow_legacy_simulation: bool = False) -> None:
+        self.allow_legacy_simulation = allow_legacy_simulation
+        self.research_dept = ResearchDepartment(allow_legacy_simulation=allow_legacy_simulation)
+        self.engineering_dept = EngineeringUnit(allow_legacy_simulation=allow_legacy_simulation)
+        self.marketing_dept = MarketingDepartment(allow_legacy_simulation=allow_legacy_simulation)
+        self.publishing_dept = PublishingDepartment(allow_legacy_simulation=allow_legacy_simulation)
 
     def launch_first_venture(
         self,
@@ -41,9 +43,12 @@ class VentureLaunchPipeline:
         target_market: str = "Real Estate Turkey",
     ) -> VentureLaunchPacket:
         """
-        Execute full 4-department venture launch:
-        Research -> Engineering -> Marketing -> Publishing -> $27 Revenue.
+        Execute quarantined legacy 4-department venture simulation only with explicit opt-in.
         """
+        require_legacy_simulation_opt_in(
+            "venture_launch_pipeline",
+            allow_legacy_simulation=self.allow_legacy_simulation,
+        )
         reports = []
 
         # 1. Research Department

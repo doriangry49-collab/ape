@@ -21,6 +21,7 @@ from ape.business.reasoning import GoalReasoningEngine
 from ape.business.units.engineering import EngineeringUnit
 from ape.business.units.marketing import MarketingDepartment
 from ape.business.units.publishing import PublishingDepartment
+from ape.business.units.quarantine import require_legacy_simulation_opt_in
 from ape.business.units.research import ResearchDepartment
 from ape.business.workspace import VentureWorkspaceManager
 
@@ -129,27 +130,27 @@ class ExecutionOrchestrator:
         publishing_dept: Optional[PublishingDepartment] = None,
         runtime: Optional[Any] = None,
         hooks: Optional[OrchestratorHooks] = None,
+        allow_legacy_simulation: bool = False,
     ) -> None:
         from ape.runtime.engine import ExecutionRuntime
+        self.allow_legacy_simulation = allow_legacy_simulation
         self.workspace_manager = workspace_manager or VentureWorkspaceManager()
         self.reasoning_engine = reasoning_engine or GoalReasoningEngine()
-        self.research_dept = research_dept or ResearchDepartment()
-        self.engineering_dept = engineering_dept or EngineeringUnit()
-        self.marketing_dept = marketing_dept or MarketingDepartment()
-        self.publishing_dept = publishing_dept or PublishingDepartment()
+        self.research_dept = research_dept or ResearchDepartment(allow_legacy_simulation=allow_legacy_simulation)
+        self.engineering_dept = engineering_dept or EngineeringUnit(allow_legacy_simulation=allow_legacy_simulation)
+        self.marketing_dept = marketing_dept or MarketingDepartment(allow_legacy_simulation=allow_legacy_simulation)
+        self.publishing_dept = publishing_dept or PublishingDepartment(allow_legacy_simulation=allow_legacy_simulation)
         self.runtime = runtime or ExecutionRuntime()
         self.hooks = hooks or OrchestratorHooks()
 
     def run_venture(self, goal_title: str, target_market: str = "General Market") -> ExecutionRecord:
         """
-        Execute end-to-end venture workflow:
-        1. Evaluate Goal Reasoning & Business Hypothesis
-        2. Create Venture Workspace
-        3. Execute Department Chain (Research -> Engineering -> Marketing -> Publishing)
-        4. Assemble ArtifactBundles to Disk Workspace
-        5. Package Release ZIP Archive
-        6. Record execution.json Single Source of Truth Manifest
+        Execute quarantined legacy venture simulation only with explicit opt-in.
         """
+        require_legacy_simulation_opt_in(
+            "execution_orchestrator",
+            allow_legacy_simulation=self.allow_legacy_simulation,
+        )
         start_time = time.time()
         goal = Goal.create(goal_title, target_market=target_market)
         venture_id = f"v_{goal.goal_id.replace('goal_', '')}"

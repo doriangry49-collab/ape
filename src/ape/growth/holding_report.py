@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
+from ape.growth.analytics import read_latest_ga4_gsc_snapshot, read_venture_revenue_summary
 from ape.growth.db import list_latest_metrics_by_post, list_posts, utc_now_iso
 from ape.growth.registry import VentureGrowthRegistry
 
@@ -50,6 +51,11 @@ def build_holding_weekly_report(
                     best_views = v
                     best_hook = str(p.get("hook_variant") or p["slug"])
 
+            revenue = read_venture_revenue_summary(profile)
+            ga4_snapshot = read_latest_ga4_gsc_snapshot(profile)
+            effective_ga4_sessions = total_ga4_sessions or int(ga4_snapshot["ga4_sessions"])
+            effective_ga4_events = total_ga4_events or int(ga4_snapshot["ga4_key_events"])
+
             venture_summaries.append(
                 {
                     "venture_id": profile.venture_id,
@@ -60,8 +66,17 @@ def build_holding_weekly_report(
                     "pending_chef_approval": sum(1 for p in all_posts if p["status"] == "PENDING_CHEF_APPROVAL"),
                     "failed_total": sum(1 for p in all_posts if p["status"] == "FAILED"),
                     "views_recent": total_views,
-                    "ga4_sessions_recent": total_ga4_sessions,
-                    "ga4_events_recent": total_ga4_events,
+                    "ga4_sessions_recent": effective_ga4_sessions,
+                    "ga4_events_recent": effective_ga4_events,
+                    "gsc_clicks": int(ga4_snapshot["gsc_clicks"]),
+                    "gsc_impressions": int(ga4_snapshot["gsc_impressions"]),
+                    "ga4_snapshot_status": ga4_snapshot["status"],
+                    "revenue_tl": float(revenue["total_revenue_tl"]),
+                    "paid_orders_count": int(revenue["paid_orders_count"]),
+                    "registered_users": int(revenue["registered_users"]),
+                    "active_credit_codes": int(revenue["active_credit_codes"]),
+                    "revenue_source_status": revenue["source_status"],
+                    "revenue_errors": list(revenue["errors"]),
                     "top_hook": best_hook or "Veri yok",
                 }
             )
@@ -82,15 +97,17 @@ def build_holding_weekly_report(
     else:
         lines.extend(
             [
-                "| Girişim | Yayınlanan | Onaylı Bekleyen | Şef Onayı Bekleyen | İzlenme | GA4 Oturum | GA4 Dönüşüm | Öne Çıkan Kanca |",
-                "|---|---|---|---|---|---|---|---|",
+                "| Girişim | Yayınlanan | Onaylı | Şef Onayı Bekleyen | İzlenme | GA4 Oturum | GA4 Dönüşüm | Gerçek Ciro (TL) | Sipariş | Aktif Kod | Kaynak Durumu | Öne Çıkan Kanca |",
+                "|---|---|---|---|---|---|---|---|---|---|---|---|",
             ]
         )
         for v in venture_summaries:
             lines.append(
                 f"| {v['brand_name']} ({v['venture_id']}) | {v['published_recent']} | "
                 f"{v['approved_pending_publish']} | {v['pending_chef_approval']} | "
-                f"{v['views_recent']} | {v['ga4_sessions_recent']} | {v['ga4_events_recent']} | {v['top_hook']} |"
+                f"{v['views_recent']} | {v['ga4_sessions_recent']} | {v['ga4_events_recent']} | "
+                f"{v['revenue_tl']:.2f} | {v['paid_orders_count']} | {v['active_credit_codes']} | "
+                f"{v['revenue_source_status']} | {v['top_hook']} |"
             )
 
     if venture_errors:

@@ -7,19 +7,27 @@ from typing import Any, Dict
 
 from ape.business.contracts import UnitReport
 from ape.business.units.base import BaseBusinessUnit
+from ape.business.units.quarantine import require_legacy_simulation_opt_in
 
 
 class EngineeringUnit(BaseBusinessUnit):
-    """Specialized Business Unit for software engineering operations."""
+    """LEGACY SIMULATION — Quarantined per SPEC-0012."""
 
-    def __init__(self) -> None:
+    is_legacy_simulation = True
+
+    def __init__(self, *, allow_legacy_simulation: bool = False) -> None:
         super().__init__(
             name="engineering_unit",
             objectives=["Code Generation", "Refactoring", "Build Compilation"],
             kpis=["engineering_velocity", "build_pass_rate"],
         )
+        self.allow_legacy_simulation = allow_legacy_simulation
 
     def execute(self, workspace_context: Any) -> UnitReport:
+        require_legacy_simulation_opt_in(
+            self.name,
+            allow_legacy_simulation=self.allow_legacy_simulation,
+        )
         topic_slug = getattr(workspace_context, "topic_slug", "default_app")
         return UnitReport(
             unit_name=self.name,
@@ -30,11 +38,14 @@ class EngineeringUnit(BaseBusinessUnit):
             },
             artifacts_produced=[f"deliverable_{topic_slug}.py"],
             status="COMPLETED",
-            findings=[f"Engineering unit compiled code deliverables for {topic_slug}"],
+            findings=[f"[LEGACY_SIMULATION] Engineering unit compiled code deliverables for {topic_slug}"],
         )
 
     def execute_task(self, task_description: str, context: Dict[str, Any] = None) -> UnitReport:
-        """Execute task for engineering operations."""
+        """Execute quarantined legacy engineering simulation only with explicit opt-in."""
+        context = context or {}
+        allow_sim = bool(context.get("allow_legacy_simulation", self.allow_legacy_simulation))
+        require_legacy_simulation_opt_in(self.name, allow_legacy_simulation=allow_sim)
         from ape.business.artifacts import BuildArtifactBundle
         bundle = BuildArtifactBundle.create(task_description)
         artifacts = [f.relative_path for f in bundle.files]

@@ -7,19 +7,22 @@ from typing import Any, Dict
 
 from ape.business.contracts import UnitReport
 from ape.business.units.base import BaseBusinessUnit
+from ape.business.units.quarantine import require_legacy_simulation_opt_in
 
 
 class MarketingDepartment(BaseBusinessUnit):
-    """Department executing sales copywriting, landing page generation, and asset design."""
+    """LEGACY SIMULATION — Quarantined per SPEC-0012."""
 
     slug = "marketing"
+    is_legacy_simulation = True
 
-    def __init__(self) -> None:
+    def __init__(self, *, allow_legacy_simulation: bool = False) -> None:
         super().__init__(
             name="marketing_department",
             objectives=["Landing Page Generation", "Copywriting", "CTA Conversion"],
             kpis=["conversion_rate_estimate", "copy_score"],
         )
+        self.allow_legacy_simulation = allow_legacy_simulation
 
     def generate_landing_page(self, product_name: str, tagline: str) -> str:
         """Generate high-converting landing page HTML payload."""
@@ -43,8 +46,10 @@ class MarketingDepartment(BaseBusinessUnit):
 </html>"""
 
     def execute_task(self, task_description: str, context: Dict[str, Any] = None) -> UnitReport:
-        """Execute marketing copy and landing page asset generation."""
+        """Execute quarantined legacy marketing simulation only with explicit opt-in."""
         context = context or {}
+        allow_sim = bool(context.get("allow_legacy_simulation", self.allow_legacy_simulation))
+        require_legacy_simulation_opt_in(self.name, allow_legacy_simulation=allow_sim)
         product_name = context.get("product_name", "Real Estate Automation Mini-SaaS")
         landing_html = self.generate_landing_page(product_name, "Automate your listing workflows in 5 minutes.")
 

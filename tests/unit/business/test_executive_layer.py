@@ -10,8 +10,8 @@ from ape.business.units import EngineeringUnit, QAUnit
 
 def test_executive_board_directive_delegation():
     registry = BusinessUnitRegistry()
-    registry.register_unit(EngineeringUnit())
-    registry.register_unit(QAUnit())
+    registry.register_unit(EngineeringUnit(allow_legacy_simulation=True))
+    registry.register_unit(QAUnit(allow_legacy_simulation=True))
 
     board = ExecutiveBoard(registry=registry)
     directive = board.issue_directive("Accelerate Q3 Production Build", target_kpi="engineering_velocity")

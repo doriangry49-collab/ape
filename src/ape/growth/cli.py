@@ -8,12 +8,25 @@ from typing import Optional
 
 import typer
 
+from ape.growth.adapters.instagram_graph import InstagramGraphAdapter
+from ape.growth.adapters.youtube_shorts import YouTubeShortsAdapter
+from ape.growth.b2b_outreach import list_b2b_queue, prepare_b2b_batch
 from ape.growth.db import list_posts
 from ape.growth.holding_report import build_holding_weekly_report
-from ape.growth.registry import VentureGrowthRegistry, default_registry_path
+from ape.growth.registry import VentureGrowthProfile, VentureGrowthRegistry, default_registry_path
 from ape.growth.worker import run_all_ventures_tick, run_venture_due_posts
 
 growth_app = typer.Typer(help="APE Holding ortak büyüme ve sosyal dağıtım birimi")
+
+
+def _build_default_adapters(profile: VentureGrowthProfile) -> dict[str, object]:
+    yt = YouTubeShortsAdapter(profile.workspace_dir, env_file=profile.env_file)
+    ig = InstagramGraphAdapter(profile.workspace_dir, env_file=profile.env_file)
+    return {
+        "youtube_shorts": yt,
+        "instagram_reels": ig,
+        "instagram_post": ig,
+    }
 
 
 def _resolve_registry(registry: Optional[Path]) -> VentureGrowthRegistry:
@@ -105,14 +118,22 @@ def tick_cmd(
         except KeyError as exc:
             typer.echo(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False))
             raise typer.Exit(code=2) from exc
-        rep = run_venture_due_posts(profile, dry_run=dry_run)
+        rep = run_venture_due_posts(
+            profile,
+            dry_run=dry_run,
+            adapters=_build_default_adapters(profile),
+        )
         ok = len(rep["failed"]) == 0
         typer.echo(json.dumps({"ok": ok, **rep}, ensure_ascii=False, indent=2))
         if not ok:
             raise typer.Exit(code=1)
         return
 
-    rep = run_all_ventures_tick(reg, dry_run=dry_run)
+    rep = run_all_ventures_tick(
+        reg,
+        dry_run=dry_run,
+        adapters_factory=_build_default_adapters,
+    )
     typer.echo(json.dumps(rep, ensure_ascii=False, indent=2))
     if not rep["ok"]:
         raise typer.Exit(code=1)
@@ -127,3 +148,62 @@ def weekly_report_cmd(
     reg = _resolve_registry(registry)
     rep = build_holding_weekly_report(reg, days=days)
     typer.echo(rep["markdown"])
+
+
+@growth_app.command("b2b-batch")
+def b2b_batch_cmd(
+    venture: str = typer.Option("archframe", "--venture", help="Girişim kimliği"),
+    limit: int = typer.Option(10, "--limit", help="Üretilecek maksimum B2B erişim paketi"),
+    csv_path: Optional[Path] = typer.Option(None, "--csv", help="Özel CRM CSV yolu"),
+    scan_xray: bool = typer.Option(False, "--scan-xray", help="WebXRayScanner çalıştır"),
+    send_telegram: bool = typer.Option(False, "--send-telegram", help="Şef onayına Telegram üzerinden ilet"),
+    registry: Optional[Path] = typer.Option(None, "--registry", help="ventures_growth.yaml yolu"),
+) -> None:
+    """Top-200 CRM listesinden mükerrer olmayan B2B erişim paketleri üretir."""
+    reg = _resolve_registry(registry)
+    try:
+        profile = reg.get(venture)
+    except KeyError as exc:
+        typer.echo(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False))
+        raise typer.Exit(code=2) from exc
+    rep = prepare_b2b_batch(
+        profile,
+        csv_path=csv_path,
+        limit=limit,
+        scan_xray=scan_xray,
+        send_telegram=send_telegram,
+    )
+    summary = {k: v for k, v in rep.items() if k != "items"}
+    typer.echo(json.dumps(summary, ensure_ascii=False, indent=2))
+    if not rep["ok"]:
+        raise typer.Exit(code=1)
+
+
+@growth_app.command("b2b-list")
+def b2b_list_cmd(
+    venture: str = typer.Option("archframe", "--venture", help="Girişim kimliği"),
+    limit: int = typer.Option(20, "--limit", help="Listelenecek maksimum kayıt"),
+    registry: Optional[Path] = typer.Option(None, "--registry", help="ventures_growth.yaml yolu"),
+) -> None:
+    """B2B erişim kuyruğundaki kayıtları listeler."""
+    reg = _resolve_registry(registry)
+    try:
+        profile = reg.get(venture)
+    except KeyError as exc:
+        typer.echo(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False))
+        raise typer.Exit(code=2) from exc
+    rows = list_b2b_queue(profile.db_path, limit=limit)
+    compact = [
+        {
+            "id": r["id"],
+            "sira": r["sira"],
+            "oncelik_puani": r["oncelik_puani"],
+            "bolge": r["bolge"],
+            "ofis_adi": r["ofis_adi"],
+            "yetkili_danisman": r["yetkili_danisman"],
+            "status": r["status"],
+            "telegram_message_id": r["telegram_message_id"],
+        }
+        for r in rows
+    ]
+    typer.echo(json.dumps({"ok": True, "count": len(compact), "items": compact}, ensure_ascii=False, indent=2))
