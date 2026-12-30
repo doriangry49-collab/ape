@@ -1,11 +1,11 @@
 /* CatalogFrame Studio — Statik Dogrulama Vitrini (Backend yok, sifir sahte istatistik) */
 
 window.CONFIG = {
-  SITE_URL: 'https://catalogframe.com.tr',
-  GA4_MEASUREMENT_ID: '', // Yayin oncesi gercek G-XXXXXXXXXX degeri girilir
+  SITE_URL: 'https://catalog.afstudio.com.tr',
+  GA4_MEASUREMENT_ID: 'G-GTWLW7DBRH',
   WEBHOOK_URL: '', // Opsiyonel Make / n8n / Apps Script webhook
-  WHATSAPP_NUMBER: '905000000000', // Yayin oncesi gercek numara ile degistirin
-  CONTACT_EMAIL: 'iletisim@catalogframe.com.tr'
+  WHATSAPP_NUMBER: '905458892183',
+  CONTACT_EMAIL: 'catalog@afstudio.com.tr'
 };
 
 const CATEGORIES = {

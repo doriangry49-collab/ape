@@ -5,13 +5,13 @@
 Bu site 7 günlük doğrulama aşamasındadır (`VALIDATE_WITH_USERS`, karar kaydı: `dec_fd761dbb`). Online ödeme altyapısı pilot onayı sonrasında açılır; ilk tekil ürün örneği ücretsiz hazırlanır.
 
 ## Ana Bölümler
-- [CatalogFrame Studio Ana Sayfa](https://catalogframe.com.tr/): Ürün geometrisini koruyan katalog sahneleme özeti ve doğrulama vitrini.
-- [Önce / Sonra Karşılaştırma](https://catalogframe.com.tr/#demo): Koltuk ve seramik/aydınlatma kategorilerinde temsili önce/sonra örnekleri.
-- [Üretim Standardı](https://catalogframe.com.tr/#yetenekler): Geometri kilidi, ışık tutarlılığı, lojistik tasarrufu ve küçük obje doku hassasiyeti.
-- [Fiyatlama Hipotezi](https://catalogframe.com.tr/#fiyat): Başlangıç 990 TL (40 sahne), Atölye 2.490 TL/ay (120 sahne), Üretici/Ajans 5.900 TL/ay (350 sahne).
-- [Ücretsiz Tekil Örnek Başvurusu](https://catalogframe.com.tr/#pilot): WhatsApp ve e-posta tabanlı doğrulama formu.
-- [Sık Sorulan Sorular](https://catalogframe.com.tr/#sss): Doku koruma, veri saklama, ödeme durumu ve uygun ürün grupları.
+- [CatalogFrame Studio Ana Sayfa](https://catalog.afstudio.com.tr/): Ürün geometrisini koruyan katalog sahneleme özeti ve doğrulama vitrini.
+- [Önce / Sonra Karşılaştırma](https://catalog.afstudio.com.tr/#demo): Koltuk ve seramik/aydınlatma kategorilerinde temsili önce/sonra örnekleri.
+- [Üretim Standardı](https://catalog.afstudio.com.tr/#yetenekler): Geometri kilidi, ışık tutarlılığı, lojistik tasarrufu ve küçük obje doku hassasiyeti.
+- [Fiyatlama Hipotezi](https://catalog.afstudio.com.tr/#fiyat): Başlangıç 990 TL (40 sahne), Atölye 2.490 TL/ay (120 sahne), Üretici/Ajans 5.900 TL/ay (350 sahne).
+- [Ücretsiz Tekil Örnek Başvurusu](https://catalog.afstudio.com.tr/#pilot): WhatsApp ve e-posta tabanlı doğrulama formu.
+- [Sık Sorulan Sorular](https://catalog.afstudio.com.tr/#sss): Doku koruma, veri saklama, ödeme durumu ve uygun ürün grupları.
 
 ## İletişim
-- E-posta: iletisim@catalogframe.com.tr
+- E-posta: catalog@afstudio.com.tr
 - Hedef segmentler: İnegöl, Modoko, Masko mobilya üreticileri ve Shopify/İkas/Trendyol dekorasyon markaları.
