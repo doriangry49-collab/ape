@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CatalogFrame Studio — Ürün Geometrisini Koruyan Sahneleme</title>
+  <meta name="description" content="Mobilya ve ev dekorasyonu markaları için ürün ölçüsü, doku ve etiketini koruyan stüdyo ve yaşam alanı katalog sahneleri. 7 günlük doğrulama vitrini.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23141619'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23F7F5F0' font-family='Georgia,serif' font-size='14' font-weight='600'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="canonical" href="https://catalogframe.com.tr/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="CatalogFrame Studio">
+  <meta property="og:title" content="CatalogFrame Studio — Ürün Geometrisini Koruyan Sahneleme">
+  <meta property="og:description" content="Stüdyo kurulumu beklemeden tutarlı katalog ve yaşam alanı sahneleri. Ürün ölçüsü ve dokusu korunur.">
+  <meta property="og:url" content="https://catalogframe.com.tr/">
+  <meta property="og:image" content="https://catalogframe.com.tr/assets/sofa-after.webp">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CatalogFrame Studio — Ürün Geometrisini Koruyan Sahneleme">
+  <meta name="twitter:description" content="Mobilya ve dekorasyon üreticileri için tutarlı katalog sahneleme. Ölçü ve doku korunur.">
+  <meta name="twitter:image" content="https://catalogframe.com.tr/assets/sofa-after.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://catalogframe.com.tr/#organization",
+        "name": "CatalogFrame Studio",
+        "url": "https://catalogframe.com.tr/",
+        "email": "iletisim@catalogframe.com.tr",
+        "description": "Mobilya, aydınlatma ve ev dekorasyonu markaları için ürün geometrisini ve dokusunu koruyan katalog sahneleme stüdyosu."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://catalogframe.com.tr/#software",
+        "name": "CatalogFrame Studio",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web",
+        "url": "https://catalogframe.com.tr/",
+        "description": "Ham atölye veya stüdyo ürün fotoğrafından ölçü ve doku bütünlüğü korunmuş yaşam alanı ve katalog sahneleri üretimi.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Deneme Paketi (40 Sahne)",
+            "price": "990",
+            "priceCurrency": "TRY",
+            "availability": "https://schema.org/PreOrder"
+          },
+          {
+            "@type": "Offer",
+            "name": "Atölye Paketi (120 Sahne / Ay)",
+            "price": "2490",
+            "priceCurrency": "TRY",
+            "availability": "https://schema.org/PreOrder"
+          },
+          {
+            "@type": "Offer",
+            "name": "Üretici / Ajans Paketi (350 Sahne / Ay)",
+            "price": "5900",
+            "priceCurrency": "TRY",
+            "availability": "https://schema.org/PreOrder"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://catalogframe.com.tr/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "CatalogFrame Studio",
+            "item": "https://catalogframe.com.tr/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://catalogframe.com.tr/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Ürünün ölçüsü, kumaş dokusu veya etiketi değişir mi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "İş akışı ürünün orijinal konturunu, dikiş hattını, malzeme dokusunu ve renk tonunu koruyacak şekilde kurgulanır. Yalnızca arka plan, zemin yansıması ve ortam ışığı yeniden sahnelenir."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Yüklenen ürün fotoğrafları nasıl saklanır?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Doğrulama sürecinde gönderilen görseller yalnızca ilgili markanın örnek sahne üretimi için işlenir. Görsellerin hak sahipliği markaya aittir ve talep halinde kalıcı olarak silinir."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Ödeme altyapısı şu an açık mı?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bu sayfa 7 günlük doğrulama aşamasındadır. İlk görüşmede tekil bir ürün fotoğrafınız için ücretsiz deneme hazırlanır; paket ödemeleri pilot onayı sonrasında aktive edilir."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hangi ürün grupları için uygundur?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Koltuk, berjer, yemek ve yatak odası mobilyaları, seramik objeler, aydınlatma ürünleri ve çok SKU'lu ev dekorasyonu katalogları için uygundur."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#ust" aria-label="CatalogFrame Studio ana sayfa">
+        <span class="brand-mark" aria-hidden="true">CF</span>
+        <span class="brand-text">CatalogFrame Studio</span>
+      </a>
+      <nav class="site-nav" aria-label="Ana menü">
+        <a href="#demo">Örnekler</a>
+        <a href="#yetenekler">Mimari</a>
+        <a href="#fiyat">Paketler</a>
+        <a href="#sss">SSS</a>
+        <a class="nav-cta" href="#pilot">Ücretsiz Örnek</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="ust">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Mobilya ve Ev Dekorasyonu · Katalog Doğrulama Vitrini</p>
+          <h1>Ürünün ölçüsü ve dokusu korunur. Yalnızca sahne değişir.</h1>
+          <p class="lead">
+            İnegöl, Modoko, Masko üreticileri ve çok SKU'lu e-ticaret markaları için atölye
+            fotoğrafından tutarlı yaşam alanı ve katalog sahneleri. Stüdyo nakliyesi ve çekim
+            gecikmesi olmadan aynı ışık dilinde seri üretim.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#pilot">1 Ücretsiz Örnek Talep Et</a>
+            <a class="btn btn-secondary" href="#demo">Önce / Sonra İncele</a>
+          </div>
+          <p class="micro-note">
+            Doğrulama aşaması: Online ödeme henüz açık değildir. Kendi ürün fotoğrafınızla
+            tekil örnek ücretsiz hazırlanır.
+          </p>
+        </div>
+
+        <figure class="hero-visual">
+          <img
+            src="assets/sofa-after.webp"
+            alt="Ceviz iskeletli keten koltuğun doğal gün ışıklı yaşam alanı sahnesindeki temsili katalog görünümü"
+            width="1200"
+            height="900"
+            fetchpriority="high"
+          >
+          <figcaption>Temsili doğrulama örneği · Doğal ışık ve zemin yansıması hizalaması</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="demo" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Etkileşimli Karşılaştırma</p>
+          <h2>Ham atölye çekiminden katalog sahnesine</h2>
+          <p class="section-sub">
+            Aşağıdaki görseller doğrulama sürecinde kalite standardını göstermek için
+            üretilmiş temsili örneklerdir. Kendi ürün fotoğrafınızla ücretsiz test isteyebilirsiniz.
+          </p>
+        </div>
+
+        <div class="category-tabs" role="tablist" aria-label="Ürün kategorisi">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="sofa">
+            Koltuk / Oturma Grubu
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="lamp">
+            Seramik / Aydınlatma
+          </button>
+        </div>
+
+        <div class="compare-shell" id="compareShell">
+          <div class="compare-stage" id="compareStage">
+            <img
+              id="compareAfterImg"
+              class="compare-img"
+              src="assets/sofa-after.webp"
+              alt="Temsili sahnelenmiş ceviz iskeletli keten koltuk yaşam alanı görünümü"
+              width="1200"
+              height="900"
+              loading="lazy"
+            >
+            <div class="compare-before-wrap" id="compareBeforeWrap">
+              <img
+                id="compareBeforeImg"
+                class="compare-img compare-before-img"
+                src="assets/sofa-before.webp"
+                alt="Atölye ortamında ham ışıklı ceviz iskeletli keten koltuk fotoğrafı"
+                width="1200"
+                height="900"
+                loading="lazy"
+              >
+            </div>
+            <div class="compare-divider" id="compareDivider" aria-hidden="true">
+              <span class="compare-handle"></span>
+            </div>
+            <span class="compare-badge badge-left">Önce · Ham Çekim</span>
+            <span class="compare-badge badge-right">Sonra · Katalog Sahnesi</span>
+            <input
+              id="compareRange"
+              class="compare-range"
+              type="range"
+              min="5"
+              max="95"
+              value="50"
+              aria-label="Önce ve sonra karşılaştırma kaydırıcısı"
+            >
+          </div>
+          <p class="compare-caption" id="compareCaption">
+            Koltuk örneği (temsili): Ceviz çerçeve ve keten doku korunur; beton atölye zemini
+            ve floresan ışık yerine doğal pencereli yaşam alanı sahnelenir.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="yetenekler" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Üretim Standardı</p>
+          <h2>Katalog güvenini koruyan dört temel ilke</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide">
+            <img
+              src="assets/sofa-before.webp"
+              alt="Atölye ışığında ham koltuk fotoğrafı örneği"
+              width="1200"
+              height="900"
+              loading="lazy"
+            >
+            <div class="bento-body">
+              <p class="card-meta">01 · Geometri Kilidi</p>
+              <h3>Ölçü ve dikiş hattı bozulmaz</h3>
+              <p>
+                Genel amaçlı görsel araçlar mobilya ayağını, oranını ve kumaş dikişini yeniden
+                çizerek iade riski doğurur. CatalogFrame akışı ürün gövdesini referans olarak korur.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-body">
+              <p class="card-meta">02 · Işık Tutarlılığı</p>
+              <h3>Tüm koleksiyonda tek dil</h3>
+              <p>
+                20 veya 200 SKU'lu koleksiyonda duvar tonu, zemin malzemesi ve güneş yönü sabit
+                tutularak bütüncül mağaza görünümü sağlanır.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-body">
+              <p class="card-meta">03 · Lojistik Tasarrufu</p>
+              <h3>Nakliyesiz katalog yenileme</h3>
+              <p>
+                Ağır mobilya takımlarını stüdyoya taşımak yerine atölyeden çekilen tek bir temiz
+                fotoğrafla sezonluk sahne çeşitliliği oluşturulur.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-wide">
+            <img
+              src="assets/lamp-after.webp"
+              alt="Doğal ışıkta sahnelenmiş el yapımı seramik masa lambası temsili katalog görseli"
+              width="1200"
+              height="900"
+              loading="lazy"
+            >
+            <div class="bento-body">
+              <p class="card-meta">04 · Küçük Obje ve Doku</p>
+              <h3>Seramik, ahşap ve aydınlatma hassasiyeti</h3>
+              <p>
+                Mat seramik yüzey, keten abajur dokusu ve metal donanım parlaması kontrollü
+                yönlü ışıkla gerçekçi gölge düşürür.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="mini-strip">
+          <img
+            src="assets/lamp-before.webp"
+            alt="Tezgah üzerinde ham ışıklı el yapımı seramik masa lambası fotoğrafı"
+            width="1200"
+            height="900"
+            loading="lazy"
+          >
+          <p>
+            <strong>Pilot Kapsamı:</strong> Her marka için önce tekil bir ürün fotoğrafı
+            üzerinde doku ve oran kontrolü yapılır. Onay alınmadan toplu üretime geçilmez.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="fiyat" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Fiyatlama Hipotezi</p>
+          <h2>Şeffaf sahne bazlı paketler</h2>
+          <p class="section-sub">
+            Aşağıdaki paketler 7 günlük doğrulama sürecindeki test fiyatlarıdır. Ödeme
+            tahsilatı pilot kalite onayından sonra açılır.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card" data-plan="990_trial">
+            <p class="card-meta">Tek Seferlik Deneme</p>
+            <h3>Başlangıç</h3>
+            <p class="price-value">990 TL <span>/ 40 sahne</span></p>
+            <ul class="price-list">
+              <li>Aylık taahhüt gerektirmez</li>
+              <li>Tek ürün grubunda oran ve doku kontrolü</li>
+              <li>Yüksek çözünürlüklü e-ticaret çıktısı</li>
+            </ul>
+            <a class="btn btn-secondary btn-full plan-select-btn" href="#pilot" data-plan="990_trial">
+              Bu Paketi İşaretle
+            </a>
+          </article>
+
+          <article class="price-card price-featured" data-plan="2490_workshop">
+            <p class="card-meta">Önerilen Pilot</p>
+            <h3>Atölye</h3>
+            <p class="price-value">2.490 TL <span>/ ay · 120 sahne</span></p>
+            <ul class="price-list">
+              <li>Tüm koleksiyonda tek duvar ve ışık paleti</li>
+              <li>Sezonluk SKU güncellemeleri</li>
+              <li>E-ticaret ve katalog en-boy oranları</li>
+            </ul>
+            <a class="btn btn-primary btn-full plan-select-btn" href="#pilot" data-plan="2490_workshop">
+              Pilot Başvurusu Yap
+            </a>
+          </article>
+
+          <article class="price-card" data-plan="5900_agency">
+            <p class="card-meta">Toplu Katalog</p>
+            <h3>Üretici / Ajans</h3>
+            <p class="price-value">5.900 TL <span>/ ay · 350 sahne</span></p>
+            <ul class="price-list">
+              <li>Çoklu marka ve kategori yönetimi</li>
+              <li>Öncelikli revizyon ve QA kontrolü</li>
+              <li>Özel arka plan kütüphanesi tanımı</li>
+            </ul>
+            <a class="btn btn-secondary btn-full plan-select-btn" href="#pilot" data-plan="5900_agency">
+              Bu Paketi İşaretle
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pilot" class="section section-alt">
+      <div class="container pilot-grid">
+        <div class="pilot-copy">
+          <p class="eyebrow">7 Günlük Doğrulama Programı</p>
+          <h2>Kendi ürününüzle ücretsiz tekil örnek alın</h2>
+          <p>
+            Bu vitrinin amacı gerçek üretici beklentisini ve kalite eşiğini ölçmektir.
+            Formu doldurduğunuzda bilgileriniz doğrudan WhatsApp veya e-posta taslağına
+            aktarılır; otomatik toplu mesaj gönderilmez.
+          </p>
+          <ul class="trust-list">
+            <li>Görselin kullanım hakkı markanıza aittir.</li>
+            <li>Pilot talebinde kart bilgisi istenmez.</li>
+            <li>Talep halinde tüm görseller işlem sonrası silinir.</li>
+          </ul>
+        </div>
+
+        <form id="pilotForm" class="pilot-form" novalidate>
+          <div class="form-row">
+            <label for="brandName">Marka / Atölye Adı</label>
+            <input id="brandName" name="brandName" type="text" autocomplete="organization" required placeholder="Örn. Anadolu Ahşap Mobilya">
+          </div>
+
+          <div class="form-row-two">
+            <div class="form-row">
+              <label for="region">Şehir / Küme</label>
+              <select id="region" name="region" required>
+                <option value="İnegöl">İnegöl</option>
+                <option value="Modoko">Modoko (İstanbul Anadolu)</option>
+                <option value="Masko">Masko (İstanbul Avrupa)</option>
+                <option value="Shopify / İkas / Trendyol">Shopify / İkas / Trendyol</option>
+                <option value="Diğer">Diğer</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="skuRange">Tahmini Ürün (SKU) Sayısı</label>
+              <select id="skuRange" name="skuRange" required>
+                <option value="1-25">1 - 25 SKU</option>
+                <option value="26-100">26 - 100 SKU</option>
+                <option value="101-300">101 - 300 SKU</option>
+                <option value="300+">300+ SKU</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="planTier">İlginizi Çeken Paket Hipotezi</label>
+            <select id="planTier" name="planTier">
+              <option value="2490_workshop">Atölye — 2.490 TL / ay (120 sahne)</option>
+              <option value="990_trial">Başlangıç — 990 TL tek seferlik (40 sahne)</option>
+              <option value="5900_agency">Üretici / Ajans — 5.900 TL / ay (350 sahne)</option>
+            </select>
+          </div>
+
+          <div class="form-row-two">
+            <div class="form-row">
+              <label for="contactName">Yetkili Adı</label>
+              <input id="contactName" name="contactName" type="text" autocomplete="name" required placeholder="Ad Soyad">
+            </div>
+            <div class="form-row">
+              <label for="contactInfo">E-posta veya WhatsApp</label>
+              <input id="contactInfo" name="contactInfo" type="text" autocomplete="email" required placeholder="ornek@firma.com">
+            </div>
+          </div>
+
+          <label class="consent-row" for="kvkkConsent">
+            <input id="kvkkConsent" type="checkbox" required>
+            <span>
+              <button type="button" class="link-btn" id="openKvkkBtn">KVKK Aydınlatma Metnini</button>
+              okudum; iletişim bilgilerimin yalnızca bu tekil pilot talebi kapsamında işlenmesini onaylıyorum.
+            </span>
+          </label>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-full" id="submitPilotBtn">
+              Örnek Talebini Hazırla
+            </button>
+          </div>
+
+          <div class="concierge-result" id="conciergeResult" hidden>
+            <p class="concierge-title">Talebiniz hazırlandı. Kanal seçerek iletebilirsiniz:</p>
+            <div class="concierge-links">
+              <a
+                id="waActionLink"
+                class="btn btn-primary"
+                href="https://wa.me/905000000000?text=Merhaba%20CatalogFrame%20Studio%2C%20%C3%BCcretsiz%20tekil%20%C3%BCr%C3%BCn%20%C3%B6rne%C4%9Fi%20talep%20ediyorum."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp ile Gönder
+              </a>
+              <a id="mailActionLink" class="btn btn-secondary" href="mailto:iletisim@catalogframe.com.tr?subject=CatalogFrame%20Pilot%20Talebi">
+                E-posta ile Gönder
+              </a>
+            </div>
+            <p class="micro-note" id="conciergeNote"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="sss" class="section">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <p class="eyebrow">Sık Sorulan Sorular</p>
+          <h2>Karar öncesi teknik netlik</h2>
+        </div>
+
+        <details class="faq-item" open>
+          <summary>Ürünün ölçüsü, kumaş dokusu veya etiketi değişir mi?</summary>
+          <p>
+            İş akışı ürünün orijinal konturunu, dikiş hattını, malzeme dokusunu ve renk tonunu
+            koruyacak şekilde kurgulanır. Yalnızca arka plan, zemin yansıması ve ortam ışığı
+            yeniden sahnelenir.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Yüklenen ürün fotoğrafları nasıl saklanır?</summary>
+          <p>
+            Doğrulama sürecinde gönderilen görseller yalnızca ilgili markanın örnek sahne
+            üretimi için işlenir. Görsellerin hak sahipliği markaya aittir ve talep halinde
+            kalıcı olarak silinir.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Ödeme altyapısı şu an açık mı?</summary>
+          <p>
+            Bu sayfa 7 günlük doğrulama aşamasındadır. İlk görüşmede tekil bir ürün fotoğrafınız
+            için ücretsiz deneme hazırlanır; paket ödemeleri pilot onayı sonrasında aktive edilir.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Hangi ürün grupları için uygundur?</summary>
+          <p>
+            Koltuk, berjer, yemek ve yatak odası mobilyaları, seramik objeler, aydınlatma
+            ürünleri ve çok SKU'lu ev dekorasyonu katalogları için uygundur.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">CatalogFrame Studio</p>
+        <p class="footer-note">
+          APE Holding · Doğrulama Vitrini (dec_fd761dbb · VALIDATE_WITH_USERS).
+          Sayfadaki ürün görselleri temsili doğrulama örnekleridir.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#demo">Örnekler</a>
+        <a href="#fiyat">Paketler</a>
+        <a href="#pilot">Pilot Başvuru</a>
+        <a href="https://wa.me/905000000000?text=Merhaba%20CatalogFrame%20Studio%2C%20pilot%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="mailto:iletisim@catalogframe.com.tr">iletisim@catalogframe.com.tr</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="kvkkModal" role="dialog" aria-modal="true" aria-labelledby="kvkkTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="kvkkTitle">KVKK ve Telif Hakkı Özeti</h3>
+        <button type="button" class="link-btn" id="closeKvkkBtn" aria-label="Kapat">Kapat</button>
+      </div>
+      <p>
+        Bu doğrulama vitrini kapsamında paylaştığınız marka, yetkili adı ve iletişim bilgileri
+        yalnızca tekil örnek talebinizin yanıtlanması amacıyla kullanılır. Üçüncü taraflarla
+        ticari amaçla paylaşılmaz.
+      </p>
+      <p>
+        Örnek çalışma için gönderilen ürün fotoğraflarının telif ve kullanım haklarının
+        gönderen markaya ait olduğu kabul edilir. Talep edildiğinde ham ve üretilen tüm
+        görseller kalıcı olarak silinir.
+      </p>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

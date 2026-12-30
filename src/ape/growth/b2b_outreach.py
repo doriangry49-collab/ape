@@ -91,17 +91,24 @@ def _contact_key(row: dict[str, str]) -> str:
     return f"name:{_slugify(row.get('ofis_adi', ''))}|{_slugify(row.get('yetkili_danisman', ''))}"
 
 
-def build_utm_demo_url(site_domain: str, *, slug: str) -> str:
+def build_utm_demo_url(
+    site_domain: str,
+    *,
+    slug: str,
+    demo_path: str = "/sanal-mobilya",
+    utm_campaign: str = "top200",
+) -> str:
     base = site_domain.rstrip("/")
+    path = demo_path if demo_path.startswith("/") else f"/{demo_path}"
     query = urlencode(
         {
             "utm_source": "b2b_outreach",
             "utm_medium": "whatsapp_email",
-            "utm_campaign": "top200",
+            "utm_campaign": utm_campaign,
             "utm_content": slug,
         }
     )
-    return f"{base}/sanal-mobilya?{query}"
+    return f"{base}{path}?{query}"
 
 
 def build_wa_link(raw_phone: str, message_text: str) -> str:
@@ -125,14 +132,28 @@ def compose_b2b_message(
     region: str,
     demo_url: str,
     xray_summary: str = "",
+    brand_name: str = "ArchFrame Studio",
+    value_prop: str = (
+        "boş veya düşük ışıklı daire fotoğraflarında duvar, pencere ve zemin mimarisini "
+        "koruyarak sanal mobilya yerleşimi ve HDR ışık iyileştirmesi üretir."
+    ),
+    pricing_line: str = (
+        "Başlangıç paketi 15 kredi (450 TL) ile aylık taahhüt olmadan denenebilir. "
+        "Dilerseniz mevcut bir ilan fotoğrafınız için ücretsiz tekil örnek hazırlayabiliriz."
+    ),
+    portfolio_context: str = "portföyünüz",
+    notice_line: str = (
+        "Not: Bu mesaj kamuya açık ofis iletişim bilgileriniz üzerinden tek seferlik "
+        "bilgilendirme amacıyla hazırlanmıştır."
+    ),
 ) -> str:
     """Sade, mimari ve editoryal Türkçe B2B erişim metni (sıfır emoji, sıfır AI klişesi)."""
     region_label = f"{region} bölgesindeki " if region else ""
     parts = [
         f"Merhaba {consultant_name},",
         "",
-        f"{office_name} ({region_label}portföyünüz) için kısa bir bilgi paylaşmak istedim.",
-        "ArchFrame Studio, boş veya düşük ışıklı daire fotoğraflarında duvar, pencere ve zemin mimarisini koruyarak sanal mobilya yerleşimi ve HDR ışık iyileştirmesi üretir.",
+        f"{office_name} ({region_label}{portfolio_context}) için kısa bir bilgi paylaşmak istedim.",
+        f"{brand_name}, {value_prop}",
     ]
     if xray_summary:
         parts.extend(["", f"Kısa teknik not: {xray_summary}"])
@@ -140,9 +161,9 @@ def compose_b2b_message(
         [
             "",
             f"Örnek inceleme: {demo_url}",
-            "Başlangıç paketi 15 kredi (450 TL) ile aylık taahhüt olmadan denenebilir. Dilerseniz mevcut bir ilan fotoğrafınız için ücretsiz tekil örnek hazırlayabiliriz.",
+            pricing_line,
             "",
-            "Not: Bu mesaj kamuya açık ofis iletişim bilgileriniz üzerinden tek seferlik bilgilendirme amacıyla hazırlanmıştır.",
+            notice_line,
         ]
     )
     message = "\n".join(parts)
@@ -186,12 +207,16 @@ def _run_optional_xray(profile_url: str) -> str:
     try:
         from ape.business.units.web_agency import WebXRayScanner
 
-        scanner = WebXRayScanner(timeout_seconds=8.0)
-        report = scanner.scan(url)
-        issues = [str(i) for i in getattr(report, "issues", []) if i]
-        if issues:
-            return f"Profil sayfası X-Ray: {issues[0][:140]}"
-        return f"Profil sayfası X-Ray skoru: {getattr(report, 'health_score', 'bilinmiyor')}"
+        scanner = WebXRayScanner()
+        report = scanner.scan_live_url(url, timeout=8.0)
+        if not getattr(report, "reachable", True):
+            return f"Web sitesi X-Ray erişilemedi ({getattr(report, 'ssl_error', None) or 'bağlantı hatası'})"
+        findings = list(getattr(report, "findings", []) or [])
+        score = getattr(report, "overall_score", None)
+        if findings:
+            first_title = str(getattr(findings[0], "title", findings[0]))[:130]
+            return f"Web sitesi X-Ray skoru {score}/100 · İlk bulgu: {first_title}"
+        return f"Web sitesi X-Ray skoru: {score if score is not None else 'bilinmiyor'}/100"
     except Exception as exc:
         return f"X-Ray erişim hatası ({type(exc).__name__}): {str(exc)[:100]}"
 
@@ -228,6 +253,13 @@ def prepare_b2b_batch(
     bot_token: str | None = None,
     chat_id: str | None = None,
     opener: Any = None,
+    demo_path: str = "/sanal-mobilya",
+    utm_campaign: str = "top200",
+    brand_name: str | None = None,
+    value_prop: str | None = None,
+    pricing_line: str | None = None,
+    portfolio_context: str | None = None,
+    email_subject_template: str | None = None,
 ) -> dict[str, Any]:
     """Top-200 CRM listesinden mükerrer olmayan N adet B2B erişim paketi üretir."""
     target_csv = (
@@ -260,16 +292,31 @@ def prepare_b2b_batch(
             continue
 
         slug = _slugify(f"{office}-{consultant}")
-        demo_url = build_utm_demo_url(profile.site_domain, slug=slug)
-        xray_summary = _run_optional_xray(profile_url) if scan_xray else ""
-        message_text = compose_b2b_message(
-            consultant_name=consultant,
-            office_name=office,
-            region=region,
-            demo_url=demo_url,
-            xray_summary=xray_summary,
+        demo_url = build_utm_demo_url(
+            profile.site_domain,
+            slug=slug,
+            demo_path=demo_path,
+            utm_campaign=utm_campaign,
         )
-        subject = f"{office} — Daire Fotoğraflarında Sanal Mobilya Örneği"
+        xray_summary = _run_optional_xray(profile_url) if scan_xray else ""
+        msg_kwargs: dict[str, Any] = {
+            "consultant_name": consultant,
+            "office_name": office,
+            "region": region,
+            "demo_url": demo_url,
+            "xray_summary": xray_summary,
+        }
+        if brand_name is not None:
+            msg_kwargs["brand_name"] = brand_name
+        if value_prop is not None:
+            msg_kwargs["value_prop"] = value_prop
+        if pricing_line is not None:
+            msg_kwargs["pricing_line"] = pricing_line
+        if portfolio_context is not None:
+            msg_kwargs["portfolio_context"] = portfolio_context
+        message_text = compose_b2b_message(**msg_kwargs)
+        subject_tpl = email_subject_template or "{office} — Daire Fotoğraflarında Sanal Mobilya Örneği"
+        subject = subject_tpl.format(office=office, consultant=consultant, region=region)
         wa_link = build_wa_link(phone, message_text)
         mailto_link = build_mailto_link(email, subject, message_text)
         sira = int(row["sira"]) if str(row.get("sira", "")).strip().isdigit() else 0
