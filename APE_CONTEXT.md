@@ -1,154 +1,151 @@
-# APE (Autonomous Product Engineer) — Canonical System Context (v2)
+# APE (Autonomous Product Engineer) — Canonical System Context (v3)
 
-**Last Updated**: 2026-10-29  
-**Authoritative Git Commit**: `56976ff` (`main`)  
-**Governance Standard**: `GEMINI.md` v2 (2026-10-29 — Direct Şef → Antigravity Hierarchy)  
-**Target Audience**: Antigravity, Isolated Worker Subagents (`hermes.exe`), and Human Operators (Şef).  
-**Purpose**: Single source of truth for the current architecture, capabilities, governance rules, revenue/lead pipelines, and roadmap of APE.
+**Last Updated**: 2026-12-29  
+**Authoritative Git Base**: `b184f9f` (`main`, 11 commits ahead of `origin/main` + working-tree updates for `rea_adapter` hardening, `APE_CONTEXT.md` v3 sync, and Venture #3 dossier)  
+**Governance Standard**: `GEMINI.md` v3 (Direct Şef -> Antigravity CTO hierarchy, Proactive 6-Pillar CTO Audit, `editorial-brand-voice.md`, `payment-security-testing.md`)  
+**Target Audience**: Antigravity, Isolated Worker Subagents (`hermes.exe`), and Human Operator (Şef).  
+**Purpose**: Single source of truth for the current architecture, capabilities, governance rules, active holding ventures, revenue/outreach pipelines, and verification baseline of APE.
 
 ---
 
-## 🏛️ 0. Governance & Operating Model (`GEMINI.md` v2)
-
-As of **2026-10-29 (`GEMINI.md` v2)**, the intermediary ChatGPT orchestrator layer has been permanently retired:
+## 0. Governance & Operating Model (`GEMINI.md` v3)
 
 * **ŞEF (User — Sole Decision Maker)**:
-  - Project owner and final authority. Intervenes only on high-leverage decisions (merges/pushes to `main`, rewriting working kernel baselines, spending money/paid APIs, external outreach/publishing, real-money financial actions).
-* **ANTIGRAVITY (Orchestrator + Implementer + Quality Guardian)**:
-  - Directly receives 1-sentence goals from Şef, plans, executes in isolated branches/worktrees when needed, verifies (`pytest` + `ruff` + `path_containment_check`), and reports using the mandatory 4-part Turkish engineering format.
+  - Project owner and final authority for `git push`, `main` merges, rewriting working kernel baselines, spending money/paid APIs, external outreach/publishing, and real-money financial actions.
+* **ANTIGRAVITY (Orchestrator + CTO + Implementer + Quality Guardian)**:
+  - Receives goals directly from Şef, plans, implements, runs `security-reviewer` / `silent-failure-hunter` / `verification-loop`, performs the Proactive 6-Pillar CTO Audit, and reports in the 4-part Turkish engineering format.
 * **HERMES (`hermes.exe` — Optional Worker Agent)**:
-  - Invoked by Antigravity only when parallel isolated worktree execution is advantageous; guarded by wrapper-level path containment (`tools/security/path_containment_check.py`).
+  - Used only when isolated parallel worktree execution helps; guarded by `tools/security/path_containment_check.py`.
 
 ---
 
-## 🚀 1. What APE Is Today (Working & Verified Capabilities)
+## 1. What APE Is Today (Working & Verified Capabilities)
 
-APE is an **Autonomous Digital Holding, Product Engineering Engine, and Agent Factory** (`APE Holding`, `VentureEngine`, `AgentFactoryEngine`, `Quality OS`, `LeadFinderEngine`) that transforms raw market signals into researched opportunities, constitutional build/no-build decisions, sandboxed software artifacts, verified B2B leads, and revenue-generating business units.
+APE is an **Autonomous Digital Holding, Product Engineering Engine, and Agent Factory** managing live holding ventures (`ArchFrame Studio`, `YachtFrame Studio`, and evaluated Venture #3 candidates) alongside a constitutional intelligence pipeline.
 
-### Core Pipeline (`src/ape/`)
+### Core Intelligence & Engineering Pipeline (`src/ape/`)
 1. **Market Opportunity Scanner (`src/ape/intelligence/scanner/`)**
-   - Multi-source signal ingestion from **GitHub**, **HackerNews**, and **Reddit** (`multi_source.py`).
-   - Deterministic pain-signal filtering (`pain_filter.py` — `SPEC-0006` compliant).
-   - Opportunity clustering and structural scoring (`clustering.py`, `opportunity_scorer.py`).
-   - Strict adapter failure isolation (`SPEC-0012`: `ERROR != UNKNOWN`; network/adapter errors raise `AdapterError` or degrade explicitly without fabricating mock scores).
-   - Scan persistence to `.build/scans/scan_<id>.json` with historical trend analytics (`src/ape/analytics/trend.py`).
+   - Multi-source signal ingestion from GitHub Trending and HackerNews (`OpportunityEngine`, `github.py`, `hackernews.py`) plus segment discovery (`orchestrator.py`, `web_search_adapter.py`).
+   - Strict adapter failure isolation (`SPEC-0012`: `ERROR != UNKNOWN`; failures raise `AdapterError` rather than fabricating scores).
+   - Scan persistence to `.build/scans/` with historical trend analytics (`src/ape/analytics/trend.py`).
 
 2. **Autonomous Research Engine (`src/ape/intelligence/research/`)**
-   - Generates structured research queries (`planner.py`).
-   - Executes live public signals retrieval (`collector.py` — GitHub Repositories, GitHub Issues, HN Algolia, Reddit public JSON) with zero-fabrication guarantees.
-   - Synthesizes competitor landscapes, pain points, and market gaps (`synthesizer.py`, `dossier.py`).
-   - Evaluates evidence sufficiency, diversity, and counterfactual/ablation robustness (`src/ape/intelligence/evidence/`, `src/ape/intelligence/ablation/`, `src/ape/calibration/`).
+   - 7-stage `ConstitutionalPipelineRunner` (`ResearchPlanStage`, `SourceSelectionStage`, `AcquisitionExecutionStage`, `CapabilityValidationStage`, `EvidenceFusionStage`, `ExplainabilityStage`, `ResearchPersistStage`).
+   - Evidence interpretation and claim provenance tracking (`src/ape/intelligence/evidence/interpreter.py`, `aggregator.py`).
 
 3. **Constitutional Decision Engine (`src/ape/intelligence/decision/`)**
-   - Multi-dimensional scoring across Demand, Competition, Build Complexity, Evidence Sufficiency, and Monetization (`scorer.py`).
-   - Enforces hard constitutional gates (`constitution.py`):
-     - **Demand Minimum Gate (`APE-POLICY-OBS-001` / TASK-016)**: Forces `VALIDATE_WITH_USERS` when `demand < 40.0` instead of permitting blind `BUILD_MVP` execution.
-     - **Competition Saturation Gate (`SPEC-0013` / `RFC-013` / TASK-017)**: Forces `VALIDATE_WITH_USERS` when `competition < 30.0` (high incumbent saturation).
-     - **Evidence Sufficiency & Integrity Gates (`ORION-158`)**: Rejects empty/malformed evidence items fail-closed (`ERROR_INSUFFICIENT_EVIDENCE`).
-   - Emits deterministic decisions: `BUILD_MVP`, `VALIDATE_WITH_USERS`, `DEEPEN_RESEARCH`, or `KILL`, sealed with cryptographic provenance (`src/ape/provenance/signer.py`).
+   - Frozen `Scorer v1` (`scorer.py`: Demand 0.30, Feasibility 0.30, Competition 0.20, Revenue 0.20).
+   - Hard constitutional gates (`constitution.py` — `RFC-013` / `SPEC-0013` / `APE-POLICY-OBS-001` / `ORION-158`):
+     - `demand < 40` -> `VALIDATE_WITH_USERS` (`RULE_DEMAND_MINIMUM_GATE`).
+     - `competition < 30` -> `VALIDATE_WITH_USERS` (`RULE_COMPETITION_SATURATION_GATE`).
+     - Missing `payment_signal` / `identifiable_customer` / `ai_solvability` -> `VALIDATE_WITH_USERS` or `WAIT_FOR_SIGNAL`.
+     - `feasibility < 20` -> `IGNORE` (`RULE_FEASIBILITY_HARD_STOP`).
 
-4. **Roadmap, Specification & Executive Brief Synthesis (`src/ape/intelligence/roadmap/`, `src/ape/business/brief_generator.py`)**
-   - Generates structured product specifications (`ProductSpec`), milestones, and sprint tasks (`generator.py`).
-   - Synthesizes deterministic, Turkish/English markdown Executive Briefs (`BriefGenerator`, CLI: `ape brief`, `ape run`) with full provenance and zero fabricated metrics.
+4. **Roadmap, Executive Brief & Lead Finder (`src/ape/intelligence/roadmap/`, `src/ape/business/brief_generator.py`, `src/ape/intelligence/leads/`)**
+   - Deterministic `RoadmapGenerator` (`ape plan`), `BriefGenerator` (`deliverables/<slug>/EXECUTIVE_BRIEF.md`), and read-only `LeadFinderEngine` (`ape find-leads`).
 
-5. **Governed Sandbox Execution & Deliverable Verifier (`src/ape/intelligence/execution/`, `src/ape/pipeline/stages/verification_stage.py`)**
-   - **Human Authorization Boundary (`ORION-GOV-DEV-002` / `ORION-146`)**: Execution requires an HMAC-SHA256 signed `ExecutionAuthToken` (`src/ape/security/auth_token.py`).
-   - **Docker Sandbox (`executor.py`, `ORION-148`)**: Executes untrusted generated code inside an isolated container (`--network none`, `--read-only`, `--memory 512m`, `--cpus 1.0`, `--pids-limit 64`) supporting both native Docker and WSL2 Debian Docker CE.
-   - **Deliverable Verifier (`verifier.py`, `RFC-022` / TASK-014 / TASK-015)**: Enforces path traversal protection, file existence, non-zero byte size (`> 0 bytes`), JSON syntax validity (`json.loads`), and custom validation hooks (`VerificationStage` reports granular failure diagnostics).
+5. **Governed Sandbox Execution & Quality OS (`src/ape/intelligence/execution/`, `src/ape/quality/`, `tools/security/`)**
+   - HMAC-SHA256 `ExecutionAuthToken` boundary (`ORION-146`), `DockerSandboxExecutor` with WSL2 probe caching (`executor.py`), `DeliverableVerifier` (`RFC-022`), `QualityRunner`, and `path_containment_check.py`.
 
-6. **Lead Finder Engine (`src/ape/intelligence/leads/`)**
-   - Discovers high-intent B2B/developer leads from live GitHub Issues (`finder.py`, CLI: `ape find-leads <deliverable.json>`).
-   - Filters out official/organization self-accounts (`_is_official_account`, TASK-010), supports round-trip deliverable serialization (`from_dict`/`load_deliverable`, TASK-011), and generates problem-specific outreach drafts (`PERSONALIZATION_TEMPLATES`, TASK-012).
+### Holding Growth, Agency & Capability Layers (New in v3)
+6. **Multi-Venture Growth & Social Distribution Core (`src/ape/growth/` & `GrowthDistributionUnit`)**
+   - Registry: `ventures_growth.yaml` via `VentureGrowthRegistry` (`src/ape/growth/registry.py`).
+   - Per-venture isolated SQLite WAL queue (`social_queue.db` in `src/ape/growth/db.py`), draft-only agent ingestion, mandatory Chef approval state machine.
+   - `EditorialBrandVoiceGate` (`src/ape/growth/brand_voice_gate.py`): fail-closed rejection of emojis, banned AI clichés, and missing `utm_source` / `utm_medium` parameters.
+   - Fail-closed Telegram Chef Approval Gate (`src/ape/growth/telegram_gate.py`): strict `allowed_chat_id` verification before mutating approval state or releasing outreach batches.
+   - Platform Adapters (`src/ape/growth/adapters/`): `instagram_graph.py`, `youtube_shorts.py`, `r2_storage.py`, `base.py`.
+   - B2B Outreach & Weekly Holding Scorecard: `src/ape/growth/b2b_outreach.py` (deduplicated SQLite queue with `wa.me` / `mailto:` packets), `src/ape/growth/analytics.py` (read-only revenue/GA4/GSC snapshot reader, zero fabricated metrics), `src/ape/growth/holding_report.py`, CLI `ape growth ...` (`src/ape/growth/cli.py`), and `GrowthDistributionUnit` (`src/ape/business/units/growth.py`).
 
-7. **Quality OS & Security Containment (`src/ape/quality/`, `tools/security/`)**
-   - Automated quality gate runner (`QualityRunner`) executing `RuffValidator`, `PytestValidator`, `SecurityValidator`, `ArchitectureValidator`, and `PathContainmentValidator` (`src/ape/quality/validators/path_containment_validator.py`).
-   - Standalone Git worktree containment guard (`tools/security/path_containment_check.py`) ensuring worker agents never modify files outside their designated `--allowed-prefix`.
-   - Resource budget enforcement (`SPEC-0019` / `ORION-159`: `src/ape/pipeline/resource_budget.py`) capping stage wall-clock time, API calls, and token usage.
+7. **Legacy Simulation Quarantine (`src/ape/business/units/quarantine.py`)**
+   - `SimulationQuarantinedError` blocks legacy mock departments (`publishing_department`, `engineering_unit`, `marketing_department`, `qa_unit`, `research_department`, `execution_orchestrator`, `venture_launch_pipeline`) from silently returning hardcoded KPIs (`initial_revenue = 27.0`, etc.) unless called with explicit `allow_legacy_simulation=True`.
+
+8. **Web Agency & R&D Units (`src/ape/business/units/web_agency.py`, `rd_unit.py`)**
+   - `WebXRayScanner`, `DesignAuthenticityGate` (>= 85/100 anti-AI-slop scoring), `ClientOutreachPackager`, and `RDUnit` TechRadar.
+
+9. **Isolated REA MCP Adapter (`src/ape/capabilities/rea_adapter.py` — `ReaMcpAdapter`, `ReaAdapterError`)**
+   - Zero-JVM/Ghidra/JADX, zero-binary-execution static inspector exposing 4 MCP tools: `inspect_binary_layout` (`PE`, `ELF`, `Mach-O`, `DEX`), `analyze_javascript_application` (JS/TS/Electron IPC & security findings), `inspect_managed_members` (Python AST & binary ASCII symbol indexing), and `rea_doctor`.
+   - Hardened per `SPEC-0012` and `security-reviewer`:
+     - Fail-closed default (`allow_simulation_fallback=False`): missing targets raise `ReaAdapterError`; corrupt/unrecognized binaries and Python `SyntaxError`s return `status="ERROR"` with `is_simulated=False` and diagnostic `warnings`.
+     - Explicit opt-in simulation (`allow_simulation_fallback=True`) for isolated dry-runs.
+     - Mandatory sensitive-file blocklist (`.env`, `.env.*`, `.session_secret`, `id_rsa`, `id_ed25519`, `.pem`, `.key`, `.pfx`, `.p12`) and optional `allowed_root` path containment.
+     - Bounded symlink-safe JS traversal (skips `node_modules`, `.git`, `.venv`, `__pycache__`, `dist`, `build`; 5 MB per-file and 50-file caps; safe non-dict `package.json` validation).
+     - ReDoS-safe regex filter validation (max length 128, nested-quantifier rejection) and honest `rea_doctor` `DEGRADED` / `HOST_POLLUTION_DETECTED` reporting.
 
 ---
 
-## 🏗️ 2. System Architecture & Module Classification
+## 2. System Architecture & Module Classification
 
 ```
-[GitHub / HN / Reddit Signals]
-       │
-       ▼
-┌──────────────────────────────┐
-│ 1. Opportunity Scanner       │ (multi_source, pain_filter, clustering)
-└──────────────┬───────────────┘
-               │ OpportunityCandidate (.build/scans/)
-               ▼
-┌──────────────────────────────┐
-│ 2. Research Engine           │ (planner, collector, synthesizer, evidence)
-└──────────────┬───────────────┘
-               │ ResearchDossier
-               ▼
-┌──────────────────────────────┐
-│ 3. Decision Engine           │ (scorer, constitution: Demand>=40, Comp>=30)
-└──────────────┬───────────────┘
-               │ DecisionReport (BUILD_MVP | VALIDATE_WITH_USERS | KILL)
-               ▼
-┌──────────────────────────────┐
-│ 4. Roadmap & Brief Generator │ (ProductSpec, BriefGenerator -> EXECUTIVE_BRIEF.md)
-└──────────────┬───────────────┘
-               │
-       ┌───────┴───────────────────────────┐
-       ▼                                   ▼
-┌──────────────────────────────┐    ┌──────────────────────────────┐
-│ 5A. Governed Execution       │    │ 5B. LeadFinder & Revenue Ops │
-│ (ExecutionAuthToken + Docker │    │ (ape find-leads, Outreach    │
-│  Sandbox + RFC-022 Verifier) │    │  Proofs, Revenue Units 001+) │
-└──────────────────────────────┘    └──────────────────────────────┘
+[GitHub / HackerNews Signals]           [Holding Venture Workspaces]
+             |                                       |
+             v                                       v
++------------------------------+        +------------------------------+
+| 1. Intelligence Pipeline     |        | GrowthDistributionUnit       |
+| Scanner -> Research (7-st)   |        | ventures_growth.yaml         |
+| -> Scorer v1 + Constitution  |        | EditorialBrandVoiceGate      |
+| -> Roadmap + BriefGenerator  |        | Telegram Chef Approval Gate  |
++--------------+---------------+        | IG / YT Shorts / R2 / B2B    |
+               |                        +------------------------------+
+               v
++------------------------------+        +------------------------------+
+| 2. Governed Execution        |        | 3. Capabilities & Security   |
+| ExecutionAuthToken + Docker  |        | ReaMcpAdapter (fail-closed)  |
+| Sandbox + RFC-022 Verifier   |        | PathContainment + Quality OS |
++------------------------------+        +------------------------------+
 ```
 
-### Module Status Matrix (`HEAD = 56976ff`)
+### Module Status Matrix (`HEAD = b184f9f` + Working Tree)
 * **WORKING & TESTED (Production Grade)**:
   - `src/ape/intelligence/*` (`scanner`, `research`, `decision`, `roadmap`, `execution`, `leads`, `evidence`, `ablation`, `report.py`)
-  - `src/ape/pipeline/*` (`runner.py`, `resource_budget.py`, all 16 stages in `stages/`)
-  - `src/ape/quality/*` (`runner.py`, `ruff`, `pytest`, `security`, `architecture`, `path_containment_validator`)
-  - `src/ape/security/*`, `src/ape/governance/*`, `src/ape/provenance/*`, `src/ape/replay/*`
-  - `src/ape/capabilities/*`, `src/ape/tools/*`, `src/ape/store/*` (SQLite WAL state/artifact store)
-  - `src/ape/business/brief_generator.py`, `scripts/check_import_boundaries.py`, `tools/security/path_containment_check.py`
-* **PARTIAL / ARCHITECTURAL SCAFFOLD (Simulation-Backed)**:
-  - `src/ape/business/orchestrator.py` & `src/ape/business/units/*` (`EngineeringDepartment`, `PublishingDepartment`, etc. generate deterministic simulation bundles; `PublishingDepartment` simulates `initial_revenue = 27.0` unless wired to live payment/deployment providers).
-  - `src/ape/integrations/*` (`github.py`, `jira.py`, `slack.py` run in dual mode: `REAL` when credentials exist, `SIMULATED` dry-run otherwise).
-  - `src/ape/fabric/*`, `src/ape/distributed/*`, `src/ape/marketplace/*`, `src/ape/factory/*`, `src/ape/server/*` (functional local scaffolds with partially simulated telemetry endpoints in `server/app.py`).
+  - `src/ape/growth/*` (`db.py`, `registry.py`, `brand_voice_gate.py`, `telegram_gate.py`, `b2b_outreach.py`, `analytics.py`, `holding_report.py`, `worker.py`, `cli.py`, `adapters/*`)
+  - `src/ape/business/units/growth.py`, `quarantine.py`, `web_agency.py`, `rd_unit.py`, `src/ape/business/brief_generator.py`
+  - `src/ape/capabilities/*` (including hardened `rea_adapter.py` + `ReaAdapterError` exports)
+  - `src/ape/pipeline/*`, `src/ape/quality/*`, `src/ape/security/*`, `src/ape/governance/*`, `src/ape/provenance/*`, `src/ape/replay/*`, `src/ape/tools/*`, `src/ape/store/*`
+  - `scripts/check_import_boundaries.py`, `tools/security/path_containment_check.py`
+* **QUARANTINED LEGACY SIMULATION (`SPEC-0012` / `SPEC-0017`)**:
+  - `publishing_department`, `engineering_unit`, `marketing_department`, `qa_unit`, `research_department`, `execution_orchestrator`, `venture_launch_pipeline` (raise `SimulationQuarantinedError` unless `allow_legacy_simulation=True`).
+* **PARTIAL / SCAFFOLD**:
+  - `src/ape/integrations/*` (dual-mode `REAL` / `SIMULATED`), `src/ape/server/app.py`, `src/ape/fabric/*`, `src/ape/distributed/*`, `src/ape/marketplace/*`, `src/ape/factory/*`.
 * **ISOLATED R&D LAB (`lab/`)**:
-  - Strictly separated from `src/ape/` via `scripts/check_import_boundaries.py` (0 violations). Contains calibration evaluation suites (`lab/calibration/`) and user demand validation experiments (`lab/validation/`).
+  - Strictly isolated from `src/ape/` via `scripts/check_import_boundaries.py` (0 violations).
 
 ---
 
-## 💼 3. Active Revenue & Outreach Pipelines (As of `56976ff`)
+## 3. Holding Ventures & Active Pipelines
 
-1. **Developer Tooling Lead Outreach (`TASK-021` & `TASK-022` — `ai-db-seeder`)**:
-   - **Asset**: `deliverables/leads_ai_db_seeder.json` & `docs/leads/leads_ai_db_seeder_20260921.json` (18 leads analyzed; 90-day freshness audit completed in `docs/leads/TASK-022_status.md`).
-   - **Ready Action**: **Lead #1 (`ONEARMY/community-platform#4889`)** has a verified open question asking for Snaplet alternatives (`mariojsnunes`, Aug 22, 2026) and a complete proof package (`docs/leads/proof/01/`). Ready for Şef's manual 1-click GitHub comment submission.
-
-2. **Revenue Unit 001 — Gebze/Kocaeli Real Estate Inbound Engine (`TASK-023`)**:
-   - **Asset**: `docs/units/001-emlak/` (`portfoy_akisi.md`, `emsal_tablosu_sablonu.md`, `olcum_tablosu.md`, and static web app `docs/units/001-emlak/web/index.html`, `style.css`, `app.js`) + `deliverables/gebze_kocaeli_emlak_ai_sanal_staging/EXECUTIVE_BRIEF.md`.
-   - **Ready Action**: Configure 3 operational variables (`[Şef Yetki Belge No]`, `window.CONFIG.WEBHOOK_URL`, and 5–10 real Gebze land registry comparables) and deploy static landing page.
-
-3. **Social Media Operations Phase 0 (`docs/social-ops/SMO-R1..R8`)**:
-   - **Asset**: Untracked research & live PoC in `docs/social-ops/` and `scratch/`.
-   - **Finding**: Buffer Free GraphQL API (`https://api.buffer.com`) verified live with real mutation (`createIdea`); X/Twitter write access blocked on Free API tier; Postiz MCP evaluated as top self-hosted multi-platform alternative (`SMO-R7_postiz_mcp.md`).
-
----
-
-## 🧪 4. Verification Baseline & Known Host Caveats
-
-* **Linter (`ruff`)**:
-  - `.\.venv\Scripts\ruff.exe check src tests scripts tools lab` → **0 errors (`All checks passed!`)**.
-* **Import Boundary Check**:
-  - `.\.venv\Scripts\python.exe scripts\check_import_boundaries.py` → **PASS (0 violations)**.
-* **Test Suite (`pytest`)**:
-  - Offline suite (`pytest -m "not integration"`) passes with **0 failures** (**714 passed, 8 skipped, 15 deselected** out of 737 collected tests).
-  - **Host Environment Note (WSL2 / Docker Desktop)**: If the Windows host's WSL2 service (`wslservice`) or Docker Desktop daemon is hung, `DockerSandboxExecutor.get_docker_prefix()` (`src/ape/intelligence/execution/executor.py`) will hit 5–10s subprocess timeouts per call unless WSL is restarted (`wsl --shutdown`) or mocked in unit tests.
+1. **Venture #1 — ArchFrame Studio (`archframe`)**:
+   - Domain: `https://afstudio.com.tr` · Workspace: `../emlak-ai-operasyon` · GA4: `G-MTB2VW4MGY`
+   - Registered in `ventures_growth.yaml` (`youtube_shorts`, `instagram_reels`).
+2. **Venture #2 — YachtFrame Studio (`yat_vitrin`)**:
+   - Domain: `https://yachtframe-studio-3qp8.onrender.com` · Workspace: `../yat-vitrin-studio`
+   - Registered in `ventures_growth.yaml` (`youtube_shorts`, `instagram_reels`).
+3. **Venture #3 — Constitutional Candidate Evaluation (`2026-12-29`)**:
+   - Dossier: `docs/units/003-venture-dossier/VENTURE_003_OPPORTUNITY_DOSSIER.md`
+   - Live Evidence: `.build/research/venture_003_live_evidence.json`
+   - Candidates evaluated:
+     - **CatalogFrame Studio** (`dec_fd761dbb`, 56/100) — `VALIDATE_WITH_USERS` (**Selected Venture #3 candidate**; 7-day zero-capital validation required before full MVP build). Brief: `deliverables/ecommerce_product_photo_staging_studio/EXECUTIVE_BRIEF.md`.
+     - **GeoFrame Watchdog** (`dec_bc033591`, 54/100) — `VALIDATE_WITH_USERS` (Secondary candidate). Brief: `deliverables/ai_search_visibility_and_technical_geo_monitor/EXECUTIVE_BRIEF.md`.
+     - **SignLite** (`dec_df96bcd3`, 56/100) — Engine `VALIDATE_WITH_USERS`, Holding **`KILL`** (heavy OSS saturation + e-signature regulatory burden + zero core synergy). Brief: `deliverables/docusign_alternative_lightweight_e-signature/EXECUTIVE_BRIEF.md`.
+4. **Legacy Revenue & Lead Assets**:
+   - `ai-db-seeder` Lead #1 (`TASK-022` — `docs/leads/TASK-022_status.md`).
+   - Revenue Unit 001 Gebze/Kocaeli real-estate inbound flow (`TASK-023` — `docs/units/001-emlak/`).
+   - Social Ops Phase 0 research (`docs/social-ops/SMO-R1..R8`).
 
 ---
 
-## 🛡️ 5. Non-Negotiable Constitutional Guardrails
+## 4. Verification Baseline (`2026-12-29`)
 
-1. **`ERROR != UNKNOWN` (`SPEC-0012`)**: Network or API failures must never be silently converted into mock/fabricated market signals or fake LLM outputs.
-2. **Fail-Closed Governance (`ORION-158`, `ORION-146`)**: Unauthenticated execution requests or malformed evidence payloads must immediately halt pipeline progression.
-3. **Strict Path Containment**: Worker agents must never touch files outside their assigned target directories.
-4. **No Unauthorized External Actions (`GEMINI.md` Madde 2)**: Never run `git push`, send external messages/comments, or spend funds without explicit approval from Şef.
+* **Linter (`ruff`)**: `.\.venv\Scripts\ruff.exe check src tests scripts tools lab scratch/evaluate_venture_003.py` -> **0 errors (`All checks passed!`)**.
+* **Import Boundary Check (`scripts/check_import_boundaries.py`)**: **PASS (0 violations)**.
+* **Test Suite (`pytest -m "not integration"`)**: **796 passed, 0 failed, 8 skipped, 15 deselected** (819 collected tests, `141.58s`). Includes the 3 `allow_legacy_simulation=True` opt-in updates in `tests/unit/runtime/test_runtime_replay_engine.py` matching commit `b184f9f` quarantine policy.
+* **REA Adapter Tests (`tests/unit/capabilities/test_rea_adapter*.py`)**: **60 passed, 0 failed** (fail-closed `SPEC-0012`, path containment, secret blocklist, ReDoS guard, host-pollution detection).
+
+---
+
+## 5. Non-Negotiable Constitutional Guardrails
+
+1. **`ERROR != UNKNOWN` (`SPEC-0012`)**: Network, parser, or adapter failures must never be silently converted into mock/fabricated signals or `status="SUCCESS"`.
+2. **Fail-Closed Governance (`ORION-158`, `ORION-146`, `quarantine.py`)**: Unauthenticated execution, malformed evidence, unauthorized Telegram callbacks, and legacy mock KPI calls fail closed.
+3. **Editorial Brand Voice (`editorial-brand-voice.md`)**: Zero emojis and zero AI clichés across brand copy, UI headings, social queues, and external outreach.
+4. **Strict Path Containment & Secret Hygiene**: Never read/commit `.env`, `.session_secret`, `*.key`, `*.pem`; keep edits strictly within target repo boundaries.
+5. **No Unauthorized External Actions (`GEMINI.md` Madde 2)**: Never run `git push`, publish external posts/messages, or spend funds without explicit Şef approval.

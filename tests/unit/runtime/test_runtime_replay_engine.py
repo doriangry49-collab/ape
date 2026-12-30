@@ -21,7 +21,7 @@ runner = CliRunner()
 def test_schema_version_1_manifest_and_sha256_indexing():
     with tempfile.TemporaryDirectory() as tmp_dir:
         workspace_mgr = VentureWorkspaceManager(root_dir=Path(tmp_dir) / "ventures")
-        orchestrator = ExecutionOrchestrator(workspace_manager=workspace_mgr)
+        orchestrator = ExecutionOrchestrator(workspace_manager=workspace_mgr, allow_legacy_simulation=True)
 
         record = orchestrator.run_venture("Build Real Estate Automation SaaS")
 
@@ -43,7 +43,7 @@ def test_schema_version_1_manifest_and_sha256_indexing():
 def test_replay_engine_dry_run_and_dag_plans():
     with tempfile.TemporaryDirectory() as tmp_dir:
         workspace_mgr = VentureWorkspaceManager(root_dir=Path(tmp_dir) / "ventures")
-        orchestrator = ExecutionOrchestrator(workspace_manager=workspace_mgr)
+        orchestrator = ExecutionOrchestrator(workspace_manager=workspace_mgr, allow_legacy_simulation=True)
 
         record = orchestrator.run_venture("Build Chrome Extension")
         v_id = record.venture_id
@@ -63,7 +63,7 @@ def test_replay_engine_dry_run_and_dag_plans():
 def test_replay_engine_fail_closed_on_artifact_mismatch():
     with tempfile.TemporaryDirectory() as tmp_dir:
         workspace_mgr = VentureWorkspaceManager(root_dir=Path(tmp_dir) / "ventures")
-        orchestrator = ExecutionOrchestrator(workspace_manager=workspace_mgr)
+        orchestrator = ExecutionOrchestrator(workspace_manager=workspace_mgr, allow_legacy_simulation=True)
 
         record = orchestrator.run_venture("Build Automation Bot")
         v_id = record.venture_id

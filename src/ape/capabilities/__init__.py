@@ -61,6 +61,7 @@ from ape.capabilities.pipeline import (
     StrategySelectionStage,
 )
 from ape.capabilities.planner import ExecutionPlanner, StandardExecutionPlanner
+from ape.capabilities.rea_adapter import ReaAdapterError, ReaMcpAdapter
 from ape.capabilities.registry import (
     CapabilityDescriptor,
     CapabilityMatrix,
@@ -111,6 +112,8 @@ from ape.capabilities.trace import ExecutionTrace, ExecutionTraceBuilder
 from ape.capabilities.transport import HTTPRequest, HTTPResponse, HTTPTransport, MockHTTPTransport
 
 __all__ = [
+    "ReaAdapterError",
+    "ReaMcpAdapter",
     "CapabilityError",
     "ProviderUnavailableError",
     "CapabilityNotSupportedError",
