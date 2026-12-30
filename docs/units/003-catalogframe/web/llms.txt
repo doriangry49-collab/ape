@@ -2,7 +2,7 @@
 
 > Mobilya, aydınlatma ve ev dekorasyonu markaları için ürün geometrisi, doku ve etiket bütünlüğünü koruyan katalog ve yaşam alanı sahneleme stüdyosu.
 
-Bu site 7 günlük doğrulama aşamasındadır (`VALIDATE_WITH_USERS`, karar kaydı: `dec_fd761dbb`). Online ödeme altyapısı pilot onayı sonrasında açılır; ilk tekil ürün örneği ücretsiz hazırlanır.
+Bu site ön değerlendirme aşamasındadır. Online ödeme altyapısı pilot onayı sonrasında açılır; ilk tekil ürün örneği ücretsiz hazırlanır.
 
 ## Ana Bölümler
 - [CatalogFrame Studio Ana Sayfa](https://catalog.afstudio.com.tr/): Ürün geometrisini koruyan katalog sahneleme özeti ve doğrulama vitrini.
