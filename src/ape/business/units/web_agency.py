@@ -396,7 +396,12 @@ class WebXRayScanner:
             findings=findings,
         )
 
-    def scan_live_url(self, url: str, timeout: float = 15.0) -> WebsiteXRayReport:
+    def scan_live_url(
+        self,
+        url: str,
+        timeout: float = 15.0,
+        empty_subpages: list[str] | None = None,
+    ) -> WebsiteXRayReport:
         t0 = time.time()
         ssl_valid = True
         ssl_error: str | None = None
@@ -427,7 +432,7 @@ class WebXRayScanner:
             response_ms=dt_ms,
             ssl_valid=ssl_valid,
             ssl_error=ssl_error,
-            empty_subpages=["/kurumsal/", "/hizmetlerimiz/"],
+            empty_subpages=empty_subpages,
         )
 
 

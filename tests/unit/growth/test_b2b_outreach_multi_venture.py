@@ -96,3 +96,31 @@ def test_catalogframe_multi_venture_batch_and_csv_schema(tmp_path: Path) -> None
     assert "ArchFrame Studio" not in item["message_text"]
     assert "450 TL" not in item["message_text"]
     assert "Katalog%20Sahneleme" in item["mailto_link"]
+
+
+def test_xray_scan_live_url_does_not_fabricate_empty_subpages(monkeypatch) -> None:
+    import io
+    import urllib.request
+
+    from ape.business.units.web_agency import WebXRayScanner
+
+    class _FakeResp(io.BytesIO):
+        headers = {"Content-Type": "text/html; charset=utf-8"}
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    monkeypatch.setattr(
+        urllib.request,
+        "urlopen",
+        lambda req, timeout=15.0, context=None: _FakeResp(
+            b"<html><head><title>Test</title><meta name='description' content='ok'></head><body><h1>Test</h1></body></html>"
+        ),
+    )
+    report = WebXRayScanner().scan_live_url("https://example.com/")
+    assert report.empty_subpages == []
+    assert all(f.code != "EMPTY_SUBPAGES" for f in report.findings)
+    assert report.overall_score == 100
