@@ -19,3 +19,13 @@ ventures:
     - youtube_shorts
     - instagram_reels
     ga4_measurement_id: ''
+  catalogframe:
+    brand_name: CatalogFrame Studio
+    site_domain: https://catalog.afstudio.com.tr
+    workspace_dir: docs/units/003-catalogframe
+    env_file: ../emlak-ai-operasyon/.env
+    db_path: docs/units/003-catalogframe/crm/social_queue.db
+    enabled_platforms:
+    - instagram_reels
+    - youtube_shorts
+    ga4_measurement_id: G-GTWLW7DBRH

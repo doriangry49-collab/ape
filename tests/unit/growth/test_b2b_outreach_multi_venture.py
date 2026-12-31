@@ -89,7 +89,9 @@ def test_catalogframe_multi_venture_batch_and_csv_schema(tmp_path: Path) -> None
     )
     assert res["created_count"] == 1
     item = res["items"][0]
-    assert "https://catalogframe.com.tr/#demo?" in item["demo_url"]
+    assert item["demo_url"].startswith("https://catalogframe.com.tr/?utm_source=b2b_outreach")
+    assert item["demo_url"].endswith("#demo")
+    assert item["demo_url"].index("?") < item["demo_url"].index("#demo")
     assert "utm_campaign=catalogframe_top50" in item["demo_url"]
     assert "CatalogFrame Studio" in item["message_text"]
     assert "990 TL" in item["message_text"]

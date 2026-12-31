@@ -99,7 +99,14 @@ def build_utm_demo_url(
     utm_campaign: str = "top200",
 ) -> str:
     base = site_domain.rstrip("/")
-    path = demo_path if demo_path.startswith("/") else f"/{demo_path}"
+    raw_path = demo_path if demo_path.startswith("/") else f"/{demo_path}"
+    if "#" in raw_path:
+        path_part, fragment = raw_path.split("#", 1)
+        fragment_suffix = f"#{fragment}" if fragment else ""
+    else:
+        path_part, fragment_suffix = raw_path, ""
+    if not path_part:
+        path_part = "/"
     query = urlencode(
         {
             "utm_source": "b2b_outreach",
@@ -108,7 +115,7 @@ def build_utm_demo_url(
             "utm_content": slug,
         }
     )
-    return f"{base}{path}?{query}"
+    return f"{base}{path_part}?{query}{fragment_suffix}"
 
 
 def build_wa_link(raw_phone: str, message_text: str) -> str:

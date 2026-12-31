@@ -29,7 +29,7 @@ from ape.growth.adapters import (
     upload_file_to_r2,
 )
 from ape.growth.analytics import read_venture_revenue_summary
-from ape.growth.b2b_outreach import list_b2b_queue, prepare_b2b_batch
+from ape.growth.b2b_outreach import build_utm_demo_url, list_b2b_queue, prepare_b2b_batch
 from ape.growth.db import enqueue_draft, init_db, submit_for_approval
 from ape.growth.registry import VentureGrowthProfile
 from ape.growth.telegram_gate import _build_approval_keyboard, process_telegram_update
@@ -255,3 +255,15 @@ def test_b2b_batch_deduplicates_and_generates_links(tmp_path: Path) -> None:
     rep2 = prepare_b2b_batch(profile, csv_path=csv_path, limit=10, send_telegram=False)
     assert rep2["created_count"] == 0
     assert len(list_b2b_queue(profile.db_path)) == 2
+
+
+def test_build_utm_demo_url_places_query_before_fragment() -> None:
+    url = build_utm_demo_url(
+        "https://catalog.afstudio.com.tr",
+        slug="loda-mobilya",
+        demo_path="/#demo",
+        utm_campaign="catalogframe_top50_live",
+    )
+    assert url.startswith("https://catalog.afstudio.com.tr/?utm_source=b2b_outreach")
+    assert url.endswith("#demo")
+    assert url.index("?") < url.index("#demo")
