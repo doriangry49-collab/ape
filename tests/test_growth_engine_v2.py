@@ -29,7 +29,12 @@ from ape.growth.adapters import (
     upload_file_to_r2,
 )
 from ape.growth.analytics import read_venture_revenue_summary
-from ape.growth.b2b_outreach import build_utm_demo_url, list_b2b_queue, prepare_b2b_batch
+from ape.growth.b2b_outreach import (
+    build_utm_demo_url,
+    build_wa_link,
+    list_b2b_queue,
+    prepare_b2b_batch,
+)
 from ape.growth.db import enqueue_draft, init_db, submit_for_approval
 from ape.growth.registry import VentureGrowthProfile
 from ape.growth.telegram_gate import _build_approval_keyboard, process_telegram_update
@@ -267,3 +272,12 @@ def test_build_utm_demo_url_places_query_before_fragment() -> None:
     assert url.startswith("https://catalog.afstudio.com.tr/?utm_source=b2b_outreach")
     assert url.endswith("#demo")
     assert url.index("?") < url.index("#demo")
+
+
+def test_build_wa_link_allows_only_tr_mobile_numbers() -> None:
+    assert build_wa_link("02165403623", "Merhaba") == ""
+    assert build_wa_link("03124440101", "Merhaba") == ""
+    assert build_wa_link("08502595050", "Merhaba") == ""
+    assert build_wa_link("4441234", "Merhaba") == ""
+    assert build_wa_link("0532 418 24 88", "Merhaba").startswith("https://wa.me/905324182488?text=")
+    assert build_wa_link("+90 544 238 69 64", "Merhaba").startswith("https://wa.me/905442386964?text=")

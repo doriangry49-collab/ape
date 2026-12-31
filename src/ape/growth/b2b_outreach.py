@@ -119,8 +119,13 @@ def build_utm_demo_url(
 
 
 def build_wa_link(raw_phone: str, message_text: str) -> str:
+    """Yalnızca Türkiye cep telefonları (905xxxxxxxxx) için wa.me linki üretir.
+
+    Sabit hatlar (02xx/03xx/04xx), 0850 ve 444 çağrı merkezi numaralarında boş döner;
+    bu kayıtlarda yalnızca e-posta (mailto:) kanalı kullanılır.
+    """
     digits = _normalize_tr_phone(raw_phone)
-    if not digits:
+    if not (len(digits) == 12 and digits.startswith("905")):
         return ""
     return f"https://wa.me/{digits}?text={quote(message_text, safe='')}"
 
