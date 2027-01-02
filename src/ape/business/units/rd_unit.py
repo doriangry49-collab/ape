@@ -23,7 +23,7 @@ from ape.business.contracts import UnitReport
 @dataclass(frozen=True)
 class TechRadarItem:
     name: str
-    category: str  # "UI_FRONTEND" | "AI_AGENTS" | "DATA_SCRAPING" | "SECURITY"
+    category: str  # "UI_FRONTEND" | "AI_AGENTS" | "DATA_SCRAPING" | "SECURITY" | "DATA_ML" | "ANALYTICS" | "WEB_QA" | "VIDEO_AUDIO" | "3D_STUDIO" | "CRM_OPS"
     ring: str      # "ADOPT" | "TRIAL" | "ASSESS" | "HOLD"
     description: str
     repository_or_source: str
@@ -70,6 +70,127 @@ CURATED_INITIAL_RADAR: tuple[TechRadarItem, ...] = (
         description="Resilient browser automation for live web audits and screenshot generation.",
         repository_or_source="github.com/microsoft/playwright-python",
         strategic_value="Enables automated visual before/after snapshot generation for client pitches.",
+    ),
+    # --- 2027-01-02 Verified Tech Radar Decisions (GitHub / PyPI / npm / HF API + repo audit) ---
+    TechRadarItem(
+        name="Skforecast 0.28.0 + River 0.28.0 (drift_monitor)",
+        category="DATA_ML",
+        ring="ADOPT",
+        description="BSD-3-Clause feature drift (PopulationDriftDetector) and streaming concept drift (ADWIN) monitor.",
+        repository_or_source="sports-engine/src/sports_engine/drift_monitor",
+        strategic_value="Already installed in sports-engine/.venv_drift and running weekly (drift_audit_latest.md).",
+    ),
+    TechRadarItem(
+        name="Sitespeed.io 44.12.0 + @axe-core/playwright 4.14.1",
+        category="WEB_QA",
+        ring="TRIAL",
+        description="MIT/MPL-2.0 automated LCP, Last Large Visual Change, and WCAG accessibility gate.",
+        repository_or_source="github.com/sitespeedio/sitespeed.io",
+        strategic_value="Active QA gate added in emlak-ai-operasyon (commits f2d8c32, 774450d); monitor CI memory use.",
+    ),
+    TechRadarItem(
+        name="Umami 3.6.0",
+        category="ANALYTICS",
+        ring="ASSESS",
+        description="MIT cookieless, KVKK-friendly lightweight web analytics alternative to GA4.",
+        repository_or_source="github.com/umami-software/umami",
+        strategic_value="0 TRY license; assess hosting/DB ops cost after tracing afstudio.com.tr mobile blocking scripts.",
+    ),
+    TechRadarItem(
+        name="E2B Sandbox",
+        category="SECURITY",
+        ring="ASSESS",
+        description="Apache-2.0 Firecracker microVM isolated execution environment for AI agents.",
+        repository_or_source="github.com/e2b-dev/e2b",
+        strategic_value="Candidate complementary sandbox alongside local DockerSandboxExecutor.",
+    ),
+    TechRadarItem(
+        name="Langfuse (SDK 5.4.0 / Server 4.108.0)",
+        category="AI_AGENTS",
+        ring="ASSESS",
+        description="LLM observability and tracing platform (Python SDK MIT; server repo NOASSERTION/Other).",
+        repository_or_source="github.com/langfuse/langfuse",
+        strategic_value="Candidate tracing layer once multi-agent production traffic warrants dedicated ops.",
+    ),
+    TechRadarItem(
+        name="Trigger.dev 4.9.10",
+        category="AI_AGENTS",
+        ring="ASSESS",
+        description="Apache-2.0 durable background workflows with replay observability.",
+        repository_or_source="github.com/triggerdotdev/trigger.dev",
+        strategic_value="Candidate for long-running agent jobs beyond local schedulers.",
+    ),
+    TechRadarItem(
+        name="Twenty CRM / Frappe CRM / n8n",
+        category="CRM_OPS",
+        ring="ASSESS",
+        description="Self-hosted B2B CRM and workflow automation (Twenty/n8n NOASSERTION/Other; Frappe AGPL-3.0).",
+        repository_or_source="github.com/twentyhq/twenty",
+        strategic_value="Evaluate API integration with ape/growth/b2b_outreach.py once lead volume outgrows SQLite.",
+    ),
+    TechRadarItem(
+        name="TRELLIS.2-4B",
+        category="3D_STUDIO",
+        ring="ASSESS",
+        description="MIT PBR-ready 3D asset generator requiring 24 GB+ VRAM GPU.",
+        repository_or_source="github.com/microsoft/TRELLIS.2",
+        strategic_value="Clean commercial license for YachtFrame/CatalogFrame; gated on verified cloud/local GPU.",
+    ),
+    TechRadarItem(
+        name="LichtFeld-Studio 0.5.5",
+        category="3D_STUDIO",
+        ring="ASSESS",
+        description="GPL-3.0 local 3D Gaussian Splatting training and editing studio.",
+        repository_or_source="github.com/MrNeRF/LichtFeld-Studio",
+        strategic_value="Potential isolated R&D tool for ArchFrame 3D scenes; requires GPU hardware.",
+    ),
+    TechRadarItem(
+        name="Piper TTS Turkish (1.9.3 + HF MIT model)",
+        category="VIDEO_AUDIO",
+        ring="ASSESS",
+        description="Offline CPU Turkish TTS; Python package is GPL-3.0-or-later while HF voice model is MIT.",
+        repository_or_source="huggingface.co/dcx514ai/piper-tr-turkish-tts-high",
+        strategic_value="Offline alternative to online edge-tts; must be isolated as a CLI subprocess.",
+    ),
+    TechRadarItem(
+        name="Checkvalve 0.1.1",
+        category="SECURITY",
+        ring="HOLD",
+        description="Early-stage Rust MCP proxy (4 stars, NOASSERTION license) for .env leak and schema pinning.",
+        repository_or_source="github.com/GautamSharma-coder/checkvalve",
+        strategic_value="Too immature for production adoption; re-evaluate after adoption and license clarity.",
+    ),
+    TechRadarItem(
+        name="Rybbit 2.10.0",
+        category="ANALYTICS",
+        ring="HOLD",
+        description="AGPL-3.0 cookieless analytics requiring ClickHouse and Redis.",
+        repository_or_source="github.com/rybbit-io/rybbit",
+        strategic_value="Higher infra cost and stricter license than Umami for small showcase sites.",
+    ),
+    TechRadarItem(
+        name="Remotion 4.0.553",
+        category="VIDEO_AUDIO",
+        ring="HOLD",
+        description="Programmatic React video engine under custom source-available commercial license (>3 seats paid).",
+        repository_or_source="github.com/remotion-dev/remotion",
+        strategic_value="Commercial fee risk at company scale; prefer FFmpeg/Pillow or MIT Motion Canvas.",
+    ),
+    TechRadarItem(
+        name="F5-TTS-Turkish (marduk-ra)",
+        category="VIDEO_AUDIO",
+        ring="HOLD",
+        description="Turkish checkpoint licensed cc-by-nc-4.0 (non-commercial use only).",
+        repository_or_source="huggingface.co/marduk-ra/F5-TTS-Turkish",
+        strategic_value="Prohibited for commercial APE Holding ventures due to non-commercial license.",
+    ),
+    TechRadarItem(
+        name="Hunyuan3D-2.1",
+        category="3D_STUDIO",
+        ring="HOLD",
+        description="Community license (NOASSERTION) with regional and MAU restrictions.",
+        repository_or_source="github.com/Tencent-Hunyuan/Hunyuan3D-2.1",
+        strategic_value="Commercial licensing friction; prefer MIT TRELLIS.2-4B when GPU is available.",
     ),
 )
 
